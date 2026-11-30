@@ -32,7 +32,7 @@ function waitsForSchedule(scheduleId){
 function waitCategoryLabel(v){return v==='strategy'?'전략':'보겜'}
 function scheduleWaitHtml(w){
   const state=w.response==='ok'
-    ? '<span class="calendar-wait-status ok">O 가능</span>'
+    ? '<span class="calendar-wait-status ok">O 승인</span>'
     : w.response==='no'
       ? '<span class="calendar-wait-status no">X 불가</span>'
       : '';
@@ -136,7 +136,7 @@ function openMobileDayWaitPanel(dateStr){
     ? waits.map(w=>{
         const schedule=daySchedules.find(s=>String(s.id)===String(w.schedule_id));
         const state=w.response==='ok'
-          ? '<span class="mobile-day-wait-state ok">O 가능</span>'
+          ? '<span class="mobile-day-wait-state ok">O 승인</span>'
           : w.response==='no'
             ? '<span class="mobile-day-wait-state no">X 불가</span>'
             : '';
@@ -187,9 +187,9 @@ function openScheduleWaitDetail(wait){
     document.body.appendChild(back);
   }
   const responseRow=wait.response==='ok'
-    ? '<div class="calendar-detail-row"><span>벙주 응답</span><b class="calendar-wait-detail-state ok">O 가능</b></div>'
+    ? '<div class="calendar-detail-row"><span>벙주 응답</span><b class="calendar-wait-detail-state ok">O 대기승인</b></div>'
     : wait.response==='no'
-      ? '<div class="calendar-detail-row"><span>벙주 응답</span><b class="calendar-wait-detail-state no">X 불가</b></div>'
+      ? '<div class="calendar-detail-row"><span>벙주 응답</span><b class="calendar-wait-detail-state no">X 대기불가</b></div>'
       : '';
   back.innerHTML=`<div class="calendar-detail calendar-wait-detail" role="dialog" aria-modal="true" aria-label="대기 상세">
     <div class="calendar-detail-head"><div><span class="calendar-detail-category">대기</span><h3>${esc(wait.requested_title||'일정명 미입력')}</h3></div><button class="calendar-detail-close" type="button" aria-label="닫기">✕</button></div>
@@ -230,7 +230,7 @@ function openScheduleWaitModal(scheduleId){
         <div><label>신청자 이름</label><input id="waitName" class="field" maxlength="30" placeholder="이름 입력"></div>
         <div><label>인원</label><input id="waitPeople" class="field" type="number" min="1" max="30" value="4"></div>
       </div>
-      <p class="calendar-wait-note">장소 이동이 승인되면 신청한 일정이 <b>정식 예약으로 자동 전환</b>됩니다. 이동이 불가능하면 X로 표시됩니다.</p>
+      <p class="calendar-wait-note">대기승인 후에도 기존 일정과 대기 내역은 유지됩니다. 운영진이 <b>대기확정</b>하면 신청한 일정이 정식 예약으로 전환됩니다. 대기불가 시 X로 표시됩니다.</p>
     </div>
     <div class="calendar-wait-modal-foot"><button type="button" class="btn calendar-wait-cancel">취소</button><button type="button" class="btn primary calendar-wait-submit">대기 등록</button></div>
   </div>`;
@@ -281,7 +281,7 @@ function openCalendarDetail(e){
       <div class="calendar-detail-row"><span>인원</span><b>${e.people||'-'}명</b></div>
       <div class="calendar-detail-row"><span>벙주</span><b>${esc(e.manager||'-')}</b></div>
       <div class="calendar-detail-row"><span>상태</span><b class="${cancelled?'detail-cancelled':moved?'detail-moved':''}">${moved?'장소 이동':scheduleStatusLabel(e.status)}</b></div>
-      ${e.wait_origin_title?`<div class="calendar-detail-note wait-converted-note"><span>대기 승인으로 등록된 일정</span><p><b>기존 일정 : ${esc(e.wait_origin_title)}</b><br>기존 벙의 장소 이동에 따라 대기 신청 일정이 정식 예약으로 전환되었습니다.</p></div>`:''}
+      ${e.wait_origin_title?`<div class="calendar-detail-note wait-converted-note"><span>대기 확정으로 등록된 일정</span><p><b>기존 일정 : ${esc(e.wait_origin_title)}</b><br>기존 벙의 장소 이동에 따라 대기 신청 일정이 정식 예약으로 전환되었습니다.</p></div>`:''}
       ${e.wait_allowed&&!cancelled&&!moved?`<div class="calendar-detail-wait"><button class="btn primary" type="button" data-detail-wait="${esc(e.id||'')}">+ 대기 걸기</button></div>`:''}
       ${e.note?`<div class="calendar-detail-note ${moved?'is-moved-note':''}"><span>${moved?'이동 장소 · 안내':'메모'}</span><p>${nl2br(e.note)}</p></div>`:''}
     </div>
