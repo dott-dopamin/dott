@@ -39,8 +39,8 @@ function scheduleWaitHtml(w){
 }
 
 function todayEventHtml(e){
-  const cancelled=isCancelledStatus(e.status);
-  return `<div class="mini-event today-agenda-item ${cancelled?'is-cancelled':''}"><div class="today-agenda-main">${tag(e.category)}<b class="today-agenda-name">${esc(e.title)}</b>${cancelled?'<span class="cancel-label">취소</span>':''}</div><div class="today-agenda-info"><span>◷ ${esc(String(e.event_time||'').slice(0,5)||'-')}</span><span>♙ ${e.people||'-'}명</span><span>벙주 ${esc(e.manager||'-')}</span></div></div>`;
+  const cancelled=isCancelledStatus(e.status),moved=isMovedStatus(e.status);
+  return `<div class="mini-event today-agenda-item ${cancelled?'is-cancelled':moved?'is-moved':''}"><div class="today-agenda-main">${tag(e.category)}<b class="today-agenda-name">${esc(e.title)}</b>${cancelled?'<span class="cancel-label">취소</span>':moved?'<span class="move-label">장소 이동</span>':''}</div><div class="today-agenda-info"><span>◷ ${esc(String(e.event_time||'').slice(0,5)||'-')}</span><span>♙ ${e.people||'-'}명</span><span>벙주 ${esc(e.manager||'-')}</span></div></div>`;
 }
 
 function calendarHtml(){
@@ -67,8 +67,8 @@ function calendarHtml(){
 }
 
 function calendarEventHtml(e){
-  const c=catInfo(e.category),cancelled=isCancelledStatus(e.status),waits=waitsForSchedule(e.id);
-  const eventCard=`<div class="day-event ${cancelled?'is-cancelled':''}" data-event-id="${esc(e.id||'')}" role="button" tabindex="0" style="background:${hexWithAlpha(c.color,'26')};color:#1f1f1f" title="${esc(e.title)}"><div class="event-line event-main"><span class="event-time">${(e.event_time||'').slice(0,5)}</span><span class="event-title">${esc(e.title)}</span>${cancelled?'<span class="cancel-label">취소</span>':''}</div><div class="event-line event-sub"><span>${e.people||'-'}명</span><span>벙주 ${esc(e.manager||'-')}</span></div></div>`;
+  const c=catInfo(e.category),cancelled=isCancelledStatus(e.status),moved=isMovedStatus(e.status),waits=waitsForSchedule(e.id);
+  const eventCard=`<div class="day-event ${cancelled?'is-cancelled':moved?'is-moved':''}" data-event-id="${esc(e.id||'')}" role="button" tabindex="0" style="background:${hexWithAlpha(c.color,'26')};color:#1f1f1f" title="${esc(e.title)}"><div class="event-line event-main"><span class="event-time">${(e.event_time||'').slice(0,5)}</span><span class="event-title">${esc(e.title)}</span>${cancelled?'<span class="cancel-label">취소</span>':moved?'<span class="move-label">이동</span>':''}</div><div class="event-line event-sub"><span>${e.people||'-'}명</span><span>벙주 ${esc(e.manager||'-')}</span></div></div>`;
   const waitRows=waits.map(scheduleWaitHtml).join('');
   const waitButton=e.wait_allowed&&!cancelled?`<button class="calendar-wait-add" type="button" data-wait-schedule="${esc(e.id||'')}">+ 대기 걸기</button>`:'';
   return `<div class="calendar-event-wrap">${eventCard}${waitRows}${waitButton}</div>`;
@@ -261,7 +261,7 @@ function openScheduleWaitModal(scheduleId){
 }
 
 function openCalendarDetail(e){
-  const cancelled=isCancelledStatus(e.status),c=catInfo(e.category);
+  const cancelled=isCancelledStatus(e.status),moved=isMovedStatus(e.status),c=catInfo(e.category);
   let back=document.getElementById('calendarDetailModal');
   if(!back){
     back=document.createElement('div');
@@ -276,9 +276,9 @@ function openCalendarDetail(e){
       <div class="calendar-detail-row"><span>시간</span><b>${esc((e.event_time||'').slice(0,5)||'-')}</b></div>
       <div class="calendar-detail-row"><span>인원</span><b>${e.people||'-'}명</b></div>
       <div class="calendar-detail-row"><span>벙주</span><b>${esc(e.manager||'-')}</b></div>
-      <div class="calendar-detail-row"><span>상태</span><b class="${cancelled?'detail-cancelled':''}">${scheduleStatusLabel(e.status)}</b></div>
+      <div class="calendar-detail-row"><span>상태</span><b class="${cancelled?'detail-cancelled':moved?'detail-moved':''}">${moved?'장소 이동':scheduleStatusLabel(e.status)}</b></div>
       ${e.wait_allowed&&!cancelled?`<div class="calendar-detail-wait"><button class="btn primary" type="button" data-detail-wait="${esc(e.id||'')}">+ 대기 걸기</button></div>`:''}
-      ${e.note?`<div class="calendar-detail-note"><span>메모</span><p>${nl2br(e.note)}</p></div>`:''}
+      ${e.note?`<div class="calendar-detail-note ${moved?'is-moved-note':''}"><span>${moved?'이동 장소 · 안내':'메모'}</span><p>${nl2br(e.note)}</p></div>`:''}
     </div>
   </div>`;
   const close=()=>{
