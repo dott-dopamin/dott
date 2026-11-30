@@ -2807,3 +2807,9 @@ body.calendar-page .hero-sidebar .today-agenda .today-agenda-empty{
   }
   .calendar-page .calendar-grid>.day .move-label{display:none!important}
 }
+
+/* Wait conversion: full-width title and approval history */
+.calendar-wait-title-field{grid-column:1/-1;min-width:0}
+.calendar-wait-title-field .field{width:100%;min-width:0;box-sizing:border-box}
+.calendar-detail-note.wait-converted-note>span{color:#405bb5;font-weight:700}
+.calendar-detail-note.wait-converted-note p{background:#f0f4ff;border:1px solid #d6e0fb;color:#344a85}
