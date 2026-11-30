@@ -9,6 +9,7 @@ function monthEvents(){
 }
 
 function render(){
+  schedules=schedules.filter(x=>!x.wait_replaced);
   const me=monthEvents(),today=todayYmd(),te=schedules.filter(x=>x.event_date===today).sort((a,b)=>String(a.event_time||'99:99').localeCompare(String(b.event_time||'99:99'))),hero={...DEFAULT_HERO,...(siteSettings||{})};
   app.innerHTML=`${nav('calendar')}<main class="page"><section class="hero hero-with-overview"><div class="hero-heading"><span class="eyebrow">${heroPublicHtml(hero.hero_badge)}</span><h1>${heroPublicHtml(hero.hero_title)}</h1></div><div class="hero-intro-row"><div class="hero-copy"><p>${heroPublicHtml(hero.hero_description)}</p></div><aside class="hero-sidebar calendar-overview" aria-label="오늘 일정 및 일정 현황"><div class="today-box today-agenda"><div class="today-head"><strong>오늘 일정</strong><small>${fmtDate(today)}</small><span class="count-badge">${te.length}건</span></div><div class="mini-events">${te.length?te.map(todayEventHtml).join(''):'<div class="today-agenda-empty">오늘 등록된 일정이 없습니다.</div>'}</div></div><div class="overview-stats" aria-label="일정 현황">
   <div class="overview-stat"><span class="overview-stat-label"><span aria-hidden="true">📅</span> 이번 달 일정</span><strong>${me.length}<small>건</small></strong></div>
@@ -35,7 +36,7 @@ function scheduleWaitHtml(w){
     : w.response==='no'
       ? '<span class="calendar-wait-status no">X 불가</span>'
       : '';
-  return `<div class="calendar-wait-row" data-wait-id="${esc(w.id||'')}" role="button" tabindex="0" title="대기 상세 보기"><span class="calendar-wait-label">대기</span><b>${waitCategoryLabel(w.category)}</b><span class="calendar-wait-text">${esc(w.requester_name||'-')} · ${w.people||'-'}명 · ${esc(String(w.requested_time||'').slice(0,5)||'-')}</span>${state}</div>`;
+  return `<div class="calendar-wait-row" data-wait-id="${esc(w.id||'')}" role="button" tabindex="0" title="대기 상세 보기"><span class="calendar-wait-label">대기</span><b>${waitCategoryLabel(w.category)}</b><span class="calendar-wait-text">${esc(w.requested_title||'일정명 미입력')} · ${esc(w.requester_name||'-')} · ${w.people||'-'}명 · ${esc(String(w.requested_time||'').slice(0,5)||'-')}</span>${state}</div>`;
 }
 
 function todayEventHtml(e){
@@ -57,7 +58,7 @@ function calendarHtml(){
     const date=new Date(y,m,dayNum),ds=ymd(date),ev=schedules.filter(x=>x.event_date===ds);
     const weekendClass=date.getDay()===0?'sunday':date.getDay()===6?'saturday':'';
     const fridayClass=date.getDay()===5?'friday-priority':'';
-    const eligibleWaitSchedules=ev.filter(x=>x.wait_allowed&&!isCancelledStatus(x.status));
+    const eligibleWaitSchedules=ev.filter(x=>x.wait_allowed&&!isCancelledStatus(x.status)&&!isMovedStatus(x.status));
     const dayWaits=scheduleWaits.filter(w=>eligibleWaitSchedules.some(s=>String(s.id)===String(w.schedule_id))||ev.some(s=>String(s.id)===String(w.schedule_id)));
     const waitAllowedCheck=eligibleWaitSchedules.length?'<span class="day-wait-check" title="대기 가능" aria-label="대기 가능">✓</span>':'';
     const mobileWaitTrigger=(eligibleWaitSchedules.length||dayWaits.length)?`<button class="mobile-day-wait-trigger" type="button" data-day-wait-date="${ds}">${dayWaits.length?`대기${dayWaits.length}`:'대기+'}</button>`:'';
@@ -70,7 +71,7 @@ function calendarEventHtml(e){
   const c=catInfo(e.category),cancelled=isCancelledStatus(e.status),moved=isMovedStatus(e.status),waits=waitsForSchedule(e.id);
   const eventCard=`<div class="day-event ${cancelled?'is-cancelled':moved?'is-moved':''}" data-event-id="${esc(e.id||'')}" role="button" tabindex="0" style="background:${hexWithAlpha(c.color,'26')};color:#1f1f1f" title="${esc(e.title)}"><div class="event-line event-main"><span class="event-time">${(e.event_time||'').slice(0,5)}</span><span class="event-title">${esc(e.title)}</span>${cancelled?'<span class="cancel-label">취소</span>':moved?'<span class="move-label">이동</span>':''}</div><div class="event-line event-sub"><span>${e.people||'-'}명</span><span>벙주 ${esc(e.manager||'-')}</span></div></div>`;
   const waitRows=waits.map(scheduleWaitHtml).join('');
-  const waitButton=e.wait_allowed&&!cancelled?`<button class="calendar-wait-add" type="button" data-wait-schedule="${esc(e.id||'')}">+ 대기 걸기</button>`:'';
+  const waitButton=e.wait_allowed&&!cancelled&&!moved?`<button class="calendar-wait-add" type="button" data-wait-schedule="${esc(e.id||'')}">+ 대기 걸기</button>`:'';
   return `<div class="calendar-event-wrap">${eventCard}${waitRows}${waitButton}</div>`;
 }
 
@@ -113,7 +114,7 @@ function openMobileDayWaitPanel(dateStr){
   const daySchedules=schedules
     .filter(x=>String(x.event_date)===String(dateStr)&&!isCancelledStatus(x.status))
     .sort((a,b)=>String(a.event_time||'').localeCompare(String(b.event_time||'')));
-  const eligible=daySchedules.filter(x=>x.wait_allowed);
+  const eligible=daySchedules.filter(x=>x.wait_allowed&&!isMovedStatus(x.status));
   const waits=scheduleWaits
     .filter(w=>daySchedules.some(s=>String(s.id)===String(w.schedule_id)))
     .sort((a,b)=>String(a.created_at||'').localeCompare(String(b.created_at||'')));
@@ -141,7 +142,7 @@ function openMobileDayWaitPanel(dateStr){
             : '';
         return `<button type="button" class="mobile-day-wait-item" data-mobile-wait-id="${esc(w.id||'')}">
           <span class="mobile-day-wait-kind">${waitCategoryLabel(w.category)}</span>
-          <span class="mobile-day-wait-main"><b>${esc(w.requester_name||'-')}</b><small>${esc(String(w.requested_time||'').slice(0,5)||'-')} · ${w.people||'-'}명 · ${esc(schedule?.title||'일정')}</small></span>
+          <span class="mobile-day-wait-main"><b>${esc(w.requested_title||'일정명 미입력')}</b><small>${esc(w.requester_name||'-')} · ${esc(String(w.requested_time||'').slice(0,5)||'-')} · ${w.people||'-'}명 · ${esc(schedule?.title||'일정')}</small></span>
           ${state}
         </button>`;
       }).join('')
@@ -191,7 +192,7 @@ function openScheduleWaitDetail(wait){
       ? '<div class="calendar-detail-row"><span>벙주 응답</span><b class="calendar-wait-detail-state no">X 불가</b></div>'
       : '';
   back.innerHTML=`<div class="calendar-detail calendar-wait-detail" role="dialog" aria-modal="true" aria-label="대기 상세">
-    <div class="calendar-detail-head"><div><span class="calendar-detail-category">대기</span><h3>${esc(schedule.title||'일정')}</h3></div><button class="calendar-detail-close" type="button" aria-label="닫기">✕</button></div>
+    <div class="calendar-detail-head"><div><span class="calendar-detail-category">대기</span><h3>${esc(wait.requested_title||'일정명 미입력')}</h3></div><button class="calendar-detail-close" type="button" aria-label="닫기">✕</button></div>
     <div class="calendar-detail-body">
       <div class="calendar-detail-row"><span>일정 날짜</span><b>${fmtDate(schedule.event_date)}</b></div>
       <div class="calendar-detail-row"><span>기존 일정</span><b>${esc(String(schedule.event_time||'').slice(0,5)||'-')} · ${esc(schedule.title||'-')}</b></div>
@@ -210,7 +211,7 @@ function openScheduleWaitDetail(wait){
 
 function openScheduleWaitModal(scheduleId){
   const schedule=schedules.find(x=>String(x.id)===String(scheduleId));
-  if(!schedule||!schedule.wait_allowed||isCancelledStatus(schedule.status))return;
+  if(!schedule||!schedule.wait_allowed||schedule.wait_replaced||isCancelledStatus(schedule.status)||isMovedStatus(schedule.status))return;
   let back=document.getElementById('calendarWaitModal');
   if(!back){
     back=document.createElement('div');
@@ -221,14 +222,15 @@ function openScheduleWaitModal(scheduleId){
   back.innerHTML=`<div class="calendar-wait-modal" role="dialog" aria-modal="true" aria-label="대기 등록">
     <div class="calendar-wait-modal-head"><div><small>${fmtDate(schedule.event_date)} · ${esc(String(schedule.event_time||'').slice(0,5))}</small><h3>${esc(schedule.title)}</h3></div><button type="button" class="calendar-wait-close" aria-label="닫기">✕</button></div>
     <div class="calendar-wait-modal-body">
-      <p class="calendar-wait-guide">이 일정은 <b>대기 가능한 벙</b>입니다. 원하는 보드게임/전략 일정 정보를 남겨주세요.</p>
+      <p class="calendar-wait-guide">위 일정은 <b>기존 벙</b>입니다. 새로 열고 싶은 벙 정보를 입력해 주세요.</p>
       <div class="calendar-wait-form">
+        <div class="calendar-wait-title-field"><label for="waitTitle">희망 일정명</label><input id="waitTitle" class="field" maxlength="100" placeholder="열고 싶은 벙 이름 입력" required></div>
         <div><label>종류</label><select id="waitCategory" class="field"><option value="boardgame">보겜</option><option value="strategy">전략</option></select></div>
         <div><label>시간</label><input id="waitTime" class="field" type="time" value="${esc(String(schedule.event_time||'20:00').slice(0,5))}"></div>
         <div><label>신청자 이름</label><input id="waitName" class="field" maxlength="30" placeholder="이름 입력"></div>
         <div><label>인원</label><input id="waitPeople" class="field" type="number" min="1" max="30" value="4"></div>
       </div>
-      <p class="calendar-wait-note">등록한 대기는 캘린더에 표시되며, 운영진이 벙주 확인 후 <b>O 가능 / X 불가</b>로 표시합니다.</p>
+      <p class="calendar-wait-note">장소 이동이 승인되면 신청한 일정이 <b>정식 예약으로 자동 전환</b>됩니다. 이동이 불가능하면 X로 표시됩니다.</p>
     </div>
     <div class="calendar-wait-modal-foot"><button type="button" class="btn calendar-wait-cancel">취소</button><button type="button" class="btn primary calendar-wait-submit">대기 등록</button></div>
   </div>`;
@@ -239,16 +241,18 @@ function openScheduleWaitModal(scheduleId){
   back.onclick=ev=>{if(ev.target===back)close()};
   back.querySelector('.calendar-wait-submit').onclick=async()=>{
     const btn=back.querySelector('.calendar-wait-submit');
+    const requestedTitle=back.querySelector('#waitTitle').value.trim();
     const requester=back.querySelector('#waitName').value.trim();
     const people=Number(back.querySelector('#waitPeople').value||0);
     const requestedTime=back.querySelector('#waitTime').value;
     const category=back.querySelector('#waitCategory').value;
+    if(!requestedTitle||requestedTitle.length>100)return alert('희망 일정명을 입력해 주세요.');
     if(!requester)return alert('신청자 이름을 입력해 주세요.');
-    if(!people||people<1||people>30)return alert('인원을 확인해 주세요.');
+    if(!Number.isInteger(people)||people<1||people>30)return alert('인원을 확인해 주세요.');
     if(!requestedTime)return alert('시간을 입력해 주세요.');
     btn.disabled=true;btn.textContent='등록 중...';
     try{
-      await DOTT_DB.createScheduleWait({schedule_id:schedule.id,category,requester_name:requester,people,requested_time:requestedTime});
+      await DOTT_DB.createScheduleWait({schedule_id:schedule.id,category,requested_title:requestedTitle,requester_name:requester,people,requested_time:requestedTime});
       scheduleWaits=await DOTT_DB.scheduleWaits();
       writePublicCache();
       close();render();
@@ -277,7 +281,8 @@ function openCalendarDetail(e){
       <div class="calendar-detail-row"><span>인원</span><b>${e.people||'-'}명</b></div>
       <div class="calendar-detail-row"><span>벙주</span><b>${esc(e.manager||'-')}</b></div>
       <div class="calendar-detail-row"><span>상태</span><b class="${cancelled?'detail-cancelled':moved?'detail-moved':''}">${moved?'장소 이동':scheduleStatusLabel(e.status)}</b></div>
-      ${e.wait_allowed&&!cancelled?`<div class="calendar-detail-wait"><button class="btn primary" type="button" data-detail-wait="${esc(e.id||'')}">+ 대기 걸기</button></div>`:''}
+      ${e.wait_origin_title?`<div class="calendar-detail-note wait-converted-note"><span>대기 승인으로 등록된 일정</span><p><b>기존 일정 : ${esc(e.wait_origin_title)}</b><br>기존 벙의 장소 이동에 따라 대기 신청 일정이 정식 예약으로 전환되었습니다.</p></div>`:''}
+      ${e.wait_allowed&&!cancelled&&!moved?`<div class="calendar-detail-wait"><button class="btn primary" type="button" data-detail-wait="${esc(e.id||'')}">+ 대기 걸기</button></div>`:''}
       ${e.note?`<div class="calendar-detail-note ${moved?'is-moved-note':''}"><span>${moved?'이동 장소 · 안내':'메모'}</span><p>${nl2br(e.note)}</p></div>`:''}
     </div>
   </div>`;
@@ -301,7 +306,7 @@ function noticeHtml(){
   return notices.map(n=>`<article class="notice"><span class="notice-badge ${n.pinned?'pin':''}">${n.pinned?'📌 필독':'안내'}</span><div><h3>${esc(n.title)}</h3><div class="notice-content">${noticePublicHtml(n.content)}</div></div><time>${new Date(n.created_at).toLocaleDateString('ko-KR')}</time></article>`).join('');
 }
 
-const PUBLIC_CACHE_KEY='dott_public_cache_v2';
+const PUBLIC_CACHE_KEY='dott_public_cache_v3';
 function readPublicCache(){
   try{const v=JSON.parse(localStorage.getItem(PUBLIC_CACHE_KEY)||'null');return v&&Array.isArray(v.schedules)?v:null}catch(_e){return null}
 }
