@@ -127,6 +127,7 @@ window.DOTT_DB={
     const payload={
       schedule_id:row.schedule_id,
       category:row.category,
+      requested_title:String(row.requested_title||'').trim(),
       requester_name:String(row.requester_name||'').trim(),
       people:Number(row.people||0),
       requested_time:row.requested_time,
