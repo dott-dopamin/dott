@@ -2844,7 +2844,7 @@ body.calendar-page .calendar-notice-dialog .calendar-detail-head time{display:bl
   body.calendar-page .calendar-wide-layout>.hero .hero-intro-row{display:none}
   body.calendar-page .calendar-wide-layout .calendar-main-columns>.calendar-card{grid-column:1;grid-row:1;align-self:start;min-width:0;margin:0}
   body.calendar-page .calendar-wide-layout>.public-load-warning{grid-column:1/-1}
-  body.calendar-page .calendar-main-sidebar{grid-column:2;grid-row:1;align-self:start;width:100%;min-width:0;margin:0;position:sticky;top:88px;max-height:calc(100vh - 104px);max-height:calc(100dvh - 104px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  body.calendar-page .calendar-main-sidebar{grid-column:2;grid-row:1;align-self:start;width:100%;min-width:0;margin:0;position:static;max-height:none;overflow:visible;display:flex;flex-direction:column;align-items:stretch;gap:12px}
   body.calendar-page .calendar-main-sidebar>*{flex-shrink:0;align-self:stretch;width:100%;max-width:none;min-width:0;margin:0}
   body.calendar-page .calendar-main-sidebar>.hero-sidebar.calendar-overview{align-self:stretch;width:100%;max-width:none;margin:0}
   body.calendar-page .calendar-main-sidebar>.hero-sidebar .today-box.today-agenda{width:100%;max-width:none;margin:0}
