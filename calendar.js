@@ -29,7 +29,7 @@ function waitsForSchedule(scheduleId){
     .filter(w=>String(w.schedule_id)===String(scheduleId))
     .sort((a,b)=>String(a.created_at||'').localeCompare(String(b.created_at||'')));
 }
-function waitCategoryLabel(v){return v==='strategy'?'전략':'보겜'}
+function waitCategoryLabel(v){return v==='murder'?'머미':v==='strategy'?'전략':'보겜'}
 function scheduleWaitHtml(w){
   const state=w.response==='ok'
     ? '<span class="calendar-wait-status ok">O 승인</span>'
@@ -225,7 +225,7 @@ function openScheduleWaitModal(scheduleId){
       <p class="calendar-wait-guide">위 일정은 <b>기존 벙</b>입니다. 새로 열고 싶은 벙 정보를 입력해 주세요.</p>
       <div class="calendar-wait-form">
         <div class="calendar-wait-title-field"><label for="waitTitle">희망 일정명</label><input id="waitTitle" class="field" maxlength="100" placeholder="열고 싶은 벙 이름 입력" required></div>
-        <div><label>종류</label><select id="waitCategory" class="field"><option value="boardgame">보겜</option><option value="strategy">전략</option></select></div>
+        <div><label>종류</label><select id="waitCategory" class="field"><option value="boardgame">보겜</option><option value="strategy">전략</option><option value="murder">머미</option></select></div>
         <div><label>시간</label><input id="waitTime" class="field" type="time" value="${esc(String(schedule.event_time||'20:00').slice(0,5))}"></div>
         <div><label>신청자 이름</label><input id="waitName" class="field" maxlength="30" placeholder="이름 입력"></div>
         <div><label>인원</label><input id="waitPeople" class="field" type="number" min="1" max="30" value="4"></div>
