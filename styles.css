@@ -2806,3 +2806,13 @@ body.calendar-page .hero .hero-heading .hero-subtitle.is-empty{display:none}
     body.calendar-page .calendar-grid>.day{min-height:calc(100cqw / 7)!important}
   }
 }
+
+/* Mobile reservation page: usage guide follows the calendar, before notices. */
+@media(max-width:900px){
+  body.calendar-page .calendar-guide .card-head{padding:12px 14px}
+  body.calendar-page .calendar-guide .card-head h2{font-size:15px;font-weight:750}
+  body.calendar-page .calendar-guide .hero-copy{padding:13px 14px}
+  body.calendar-page .calendar-guide .hero-copy p{margin:0;font-size:13px;line-height:1.7;color:var(--muted);overflow-wrap:anywhere}
+  body.calendar-page .calendar-guide .hero-copy p b,
+  body.calendar-page .calendar-guide .hero-copy p strong{font-weight:800}
+}
