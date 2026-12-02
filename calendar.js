@@ -16,13 +16,52 @@ function render(){
   <div class="overview-stat"><span class="overview-stat-label"><span aria-hidden="true">🟢</span> 오늘 일정</span><strong>${te.length}<small>건</small></strong></div>
 </div><div class="legend"><div class="legend-title">🎨 카테고리 색상</div><div class="legend-row">${CFG.categories.map(c=>`<span class="legend-chip"><i class="dot" style="background:${c.color}"></i>${esc(c.label)}</span>`).join('')}</div></div></aside></div></section>
 <section class="section card calendar-card"><div class="card-head calendar-head-with-meta"><h2>${cursor.getFullYear()}년 ${cursor.getMonth()+1}월</h2><div class="calendar-heading-meta" aria-label="일정 건수 및 카테고리 색상"><span class="calendar-inline-count">📅 이번 달 <b>${me.length}건</b></span><span class="calendar-inline-count">🟢 오늘 <b>${te.length}건</b></span><span class="calendar-inline-divider" aria-hidden="true"></span><span class="calendar-inline-category-title" aria-hidden="true">🎨</span><div class="calendar-inline-categories">${CFG.categories.map(c=>`<span class="calendar-inline-category"><i class="dot" style="background:${c.color}"></i>${esc(c.label)}</span>`).join('')}</div></div><div class="toolbar"><button class="btn" id="prev">‹</button><button class="btn" id="today">오늘</button><button class="btn" id="next">›</button></div></div><div class="calendar-scroll"><div class="calendar-grid">${calendarHtml(me)}</div></div></section>
-<section class="section card"><div class="card-head"><h2>공지사항</h2></div><div class="notice-list">${noticeHtml()}</div></section></main>${footer()}`;
+<section class="section card calendar-notices"><div class="card-head"><h2>공지사항</h2><span class="calendar-notice-count">${notices.length}건</span></div><div class="notice-list">${noticeHtml()}</div></section></main>${footer()}`;
   document.getElementById('prev').onclick=()=>{cursor.setMonth(cursor.getMonth()-1);render()};
   document.getElementById('next').onclick=()=>{cursor.setMonth(cursor.getMonth()+1);render()};
   document.getElementById('today').onclick=()=>{cursor=new Date();cursor.setDate(1);render()};
   wireMobileCalendarEvents();
   wireScheduleWaitActions();
+  applyCalendarMainLayout();
+  app.querySelectorAll('[data-calendar-notice]').forEach(btn=>btn.onclick=()=>openCalendarNotice(Number(btn.dataset.calendarNotice)));
 }
+
+const calendarWideMedia=window.matchMedia('(min-width:1200px)');
+function applyCalendarMainLayout(){
+  const page=app.querySelector('main.page');
+  const hero=page?.querySelector('.hero-with-overview');
+  const intro=hero?.querySelector('.hero-intro-row');
+  if(!page||!intro)return;
+  const cal=page.querySelector('.calendar-card');
+  const notice=page.querySelector('.calendar-notices');
+  const overview=page.querySelector('.hero-sidebar.calendar-overview');
+  const copy=page.querySelector('.hero-copy');
+  if(!cal||!notice||!overview||!copy)return;
+  let sidebar=page.querySelector('.calendar-main-sidebar');
+  if(calendarWideMedia.matches){
+    if(!sidebar){
+      sidebar=document.createElement('aside');
+      sidebar.className='calendar-main-sidebar';
+      sidebar.setAttribute('aria-label','오늘 일정, 공지 및 이용 안내');
+      const guide=document.createElement('section');
+      guide.className='card calendar-guide';
+      guide.innerHTML='<div class="card-head"><h2>도트 이용 안내</h2></div>';
+      guide.append(copy);
+      sidebar.append(overview,notice,guide);
+      cal.after(sidebar);
+    }
+    page.classList.add('calendar-wide-layout');
+  }else{
+    if(sidebar){
+      intro.append(copy,overview);
+      cal.after(notice);
+      sidebar.remove();
+    }
+    page.classList.remove('calendar-wide-layout');
+  }
+}
+if(calendarWideMedia.addEventListener)calendarWideMedia.addEventListener('change',applyCalendarMainLayout);
+else calendarWideMedia.addListener(applyCalendarMainLayout);
 
 function waitsForSchedule(scheduleId){
   return scheduleWaits
@@ -303,7 +342,28 @@ function openCalendarDetail(e){
 
 function noticeHtml(){
   if(!notices.length)return '<div class="empty">등록된 공지가 없습니다.</div>';
-  return notices.map(n=>`<article class="notice"><span class="notice-badge ${n.pinned?'pin':''}">${n.pinned?'📌 필독':'안내'}</span><div><h3>${esc(n.title)}</h3><div class="notice-content">${noticePublicHtml(n.content)}</div></div><time>${new Date(n.created_at).toLocaleDateString('ko-KR')}</time></article>`).join('');
+  return notices.map((n,i)=>`<button type="button" class="calendar-notice-row" data-calendar-notice="${i}"><span class="notice-badge ${n.pinned?'pin':''}">${n.pinned?'📌 필독':'안내'}</span><span class="calendar-notice-info"><strong>${esc(n.title)}</strong><time>${esc(new Date(n.created_at).toLocaleDateString('ko-KR'))}</time></span><span class="calendar-notice-arrow" aria-hidden="true">›</span></button>`).join('');
+}
+
+function openCalendarNotice(index){
+  const n=notices[index];
+  if(!n)return;
+  let dialog=document.getElementById('calendarNoticeDialog');
+  if(!dialog){
+    dialog=document.createElement('dialog');
+    dialog.id='calendarNoticeDialog';
+    dialog.className='calendar-detail calendar-notice-dialog';
+    dialog.setAttribute('aria-labelledby','calendarNoticeTitle');
+    document.body.appendChild(dialog);
+  }
+  dialog.innerHTML=`<div class="calendar-detail-head"><div><span class="notice-badge ${n.pinned?'pin':''}">${n.pinned?'📌 필독':'안내'}</span><h3 id="calendarNoticeTitle">${esc(n.title)}</h3><time>${esc(new Date(n.created_at).toLocaleDateString('ko-KR'))}</time></div><button type="button" class="calendar-detail-close" aria-label="닫기">✕</button></div><div class="calendar-detail-body"><div class="notice-content">${noticePublicHtml(n.content)}</div></div>`;
+  dialog.querySelector('.calendar-detail-close').onclick=()=>dialog.close();
+  dialog.onclick=e=>{
+    if(e.target!==dialog)return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+  };
+  if(!dialog.open)dialog.showModal();
 }
 
 const PUBLIC_CACHE_KEY='dott_public_cache_v3';
