@@ -822,10 +822,10 @@ body.calendar-detail-open{overflow:hidden}
 .calendar-detail .is-cancelled-text{text-decoration:line-through;text-decoration-thickness:1px;color:#8b7f76}
 
 @media(max-width:700px){
-  /* 캘린더 날짜칸을 정확한 정사각형으로 고정 */
+  /* 모바일 날짜칸은 기본 정사각형 크기 이상으로, 일정 수에 따라 늘어납니다. */
   .calendar-grid>.day{
-    aspect-ratio:1 / 1!important;
-    min-height:0!important;
+    aspect-ratio:auto!important;
+    min-height:calc((100vw - 32px) / 7)!important;
     height:auto!important;
     padding:3px 2px!important;
   }
@@ -2641,71 +2641,24 @@ body.calendar-page .hero-sidebar .today-agenda .today-agenda-empty{
   }
 }
 
-/* DOTT mobile: one shared card for category legend and schedule totals */
+/* DOTT mobile: a single compact row for category colors and counts. */
+body.calendar-page .mobile-calendar-summary{display:none}
 @media(max-width:900px){
-  body.calendar-page .hero-sidebar.calendar-overview{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(115px,31%);
-    grid-template-areas:"agenda agenda" "legend stats";
-    column-gap:0;
-    row-gap:9px;
-    align-items:stretch;
-  }
-  body.calendar-page .hero-sidebar .today-box.today-agenda{
-    grid-area:agenda;
-  }
-  body.calendar-page .hero-sidebar .legend{
-    grid-area:legend;
-    border:1px solid #e4d8ca;
-    border-right:0;
-    border-radius:14px 0 0 14px;
-    background:#fffefa;
-    padding:12px 10px 12px 13px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-  }
-  body.calendar-page .hero-sidebar .legend-row{
-    display:flex;
-    flex-wrap:wrap;
-  }
-  body.calendar-page .hero-sidebar .overview-stats{
-    grid-area:stats;
-    grid-template-columns:minmax(0,1fr);
-    align-content:center;
-    gap:5px;
-    border:1px solid #e4d8ca;
-    border-radius:0 14px 14px 0;
-    background:#fffefa;
-    padding:9px 8px;
-  }
-  body.calendar-page .hero-sidebar .overview-stat{
-    flex-direction:row;
-    justify-content:space-between;
-    align-items:center;
-    min-height:0;
-    gap:4px;
-  }
-  body.calendar-page .hero-sidebar .overview-stat + .overview-stat{
-    border-left:0;
-    padding-left:0;
-    border-top:1px solid #eee5da;
-    padding-top:5px;
-  }
-  body.calendar-page .hero-sidebar .overview-stat strong{
-    line-height:1.15;
-  }
+  body.calendar-page .hero-sidebar.calendar-overview{display:flex;flex-direction:column;gap:9px;width:100%}
+  body.calendar-page .mobile-calendar-summary{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;width:100%;box-sizing:border-box;border:1px solid #e4d8ca;border-radius:12px;background:#fffefa;padding:9px 7px;white-space:nowrap;font-size:clamp(8.5px,2.65vw,11px);line-height:1.45;color:#675b50}
+  body.calendar-page .mobile-summary-categories,body.calendar-page .mobile-summary-counts{display:flex;align-items:center;flex-wrap:nowrap;gap:5px;min-width:0}
+  body.calendar-page .mobile-summary-category{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto}
+  body.calendar-page .mobile-summary-category .dot{width:6px;height:6px;flex:0 0 6px}
+  body.calendar-page .mobile-summary-counts{flex:0 0 auto;border-left:1px solid #e9dfd3;padding-left:6px}
+  body.calendar-page .mobile-summary-counts b{font-weight:700;color:#4b433a;font-variant-numeric:tabular-nums}
 }
-@media(max-width:400px){
-  body.calendar-page .hero-sidebar.calendar-overview{
-    grid-template-columns:minmax(0,1fr) minmax(124px,37%);
-  }
-  body.calendar-page .hero-sidebar .legend{padding:10px 6px 10px 9px}
-  body.calendar-page .hero-sidebar .legend-row{gap:4px}
-  body.calendar-page .hero-sidebar .overview-stats{padding:8px 5px}
-  body.calendar-page .hero-sidebar .overview-stat strong small{margin-left:1px}
+@media(max-width:360px){
+  body.calendar-page .mobile-calendar-summary{gap:4px;padding-inline:5px}
+  body.calendar-page .mobile-summary-categories,body.calendar-page .mobile-summary-counts{gap:3px}
+  body.calendar-page .mobile-summary-category{gap:2px}
+  body.calendar-page .mobile-summary-category .dot{width:5px;height:5px;flex-basis:5px}
+  body.calendar-page .mobile-summary-counts{padding-left:4px}
 }
-
 
 /* DOTT calendar · venue-moved events remain active, not struck through (2026-11-30) */
 .calendar-page .move-label{
@@ -2828,9 +2781,26 @@ body.calendar-page .calendar-notice-dialog .calendar-detail-head time{display:bl
 }
 
 /* Homepage subtitle: independent of the sidebar usage guide. */
-body.calendar-page .hero .hero-heading .hero-subtitle{font-size:14px;line-height:1.55;margin:6px 0 0;color:var(--muted);overflow-wrap:anywhere}
+body.calendar-page .hero .hero-heading .hero-subtitle{font-size:14px;line-height:1.55;margin:6px 0 0;color:var(--muted);overflow-wrap:anywhere;white-space:pre-wrap}
+body.calendar-page .hero .hero-heading .hero-subtitle p{margin:0;line-height:inherit}
+@media(max-width:900px){
+  body.calendar-page .hero .hero-heading .hero-subtitle:not(.is-empty){margin-bottom:20px}
+}
 body.calendar-page .hero .hero-heading .hero-subtitle.is-empty{display:none}
 @media(min-width:1200px){
   body.calendar-page .calendar-wide-layout>.hero .hero-heading .hero-subtitle{display:block;min-height:22px;margin:0;padding-inline-start:6px;box-sizing:border-box;max-width:100%;text-align:left}
   body.calendar-page .calendar-wide-layout>.hero .hero-heading .hero-subtitle.is-empty{display:block}
+}
+
+/* Keep desktop's three-event preview; show every event in expandable mobile rows. */
+@media(min-width:701px){body.calendar-page .calendar-grid .calendar-event-extra{display:none}}
+@media(max-width:700px){
+  body.calendar-page .calendar-grid{grid-auto-rows:auto;align-items:stretch}
+  body.calendar-page .calendar-grid>.day{align-self:stretch;aspect-ratio:auto!important;height:auto!important}
+  body.calendar-page .calendar-grid>.day .calendar-event-wrap{flex:0 0 auto}
+  body.calendar-page .calendar-grid>.day .day-more{display:none!important}
+  @supports (width:1cqw){
+    body.calendar-page .calendar-scroll{container-type:inline-size}
+    body.calendar-page .calendar-grid>.day{min-height:calc(100cqw / 7)!important}
+  }
 }
