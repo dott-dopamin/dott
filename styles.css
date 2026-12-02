@@ -2645,11 +2645,12 @@ body.calendar-page .hero-sidebar .today-agenda .today-agenda-empty{
 body.calendar-page .mobile-calendar-summary{display:none}
 @media(max-width:900px){
   body.calendar-page .hero-sidebar.calendar-overview{display:flex;flex-direction:column;gap:9px;width:100%}
-  body.calendar-page .mobile-calendar-summary{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;width:100%;box-sizing:border-box;border:1px solid #e4d8ca;border-radius:12px;background:#fffefa;padding:9px 7px;white-space:nowrap;font-size:clamp(8.5px,2.65vw,11px);line-height:1.45;color:#675b50}
+  body.calendar-page .mobile-calendar-summary{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;width:100%;box-sizing:border-box;border:1px solid #e4d8ca;border-radius:12px;background:#fffefa;padding:9px 7px;white-space:nowrap;font-size:clamp(8.5px,2.65vw,11px);line-height:1.45;color:#675b50}
   body.calendar-page .mobile-summary-categories,body.calendar-page .mobile-summary-counts{display:flex;align-items:center;flex-wrap:nowrap;gap:5px;min-width:0}
+  body.calendar-page .mobile-summary-categories{justify-content:center;flex:0 0 auto}
   body.calendar-page .mobile-summary-category{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto}
   body.calendar-page .mobile-summary-category .dot{width:6px;height:6px;flex:0 0 6px}
-  body.calendar-page .mobile-summary-counts{flex:0 0 auto;border-left:1px solid #e9dfd3;padding-left:6px}
+  body.calendar-page .mobile-summary-counts{flex:0 0 auto;border-left:1px solid #e9dfd3;padding-left:10px}
   body.calendar-page .mobile-summary-counts b{font-weight:700;color:#4b433a;font-variant-numeric:tabular-nums}
 }
 @media(max-width:360px){
