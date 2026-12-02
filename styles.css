@@ -1919,13 +1919,14 @@ body[data-kind="deduction"] .catalog-page > .hero > h1 {
 /* ===== DOTT 금요일 우선예약: 배경색 강조 + 일정 대기 시스템 ===== */
 .calendar-page .dow.friday-priority{
   color:#856c55;
-  background:#f3ebe0;
+  background:#f8f3eb;
 }
 .calendar-page .day.friday-priority{
-  background:#faf4eb;
+  background:#fdfaf5;
+  --calendar-event-base:#fffefa;
 }
 .calendar-page .calendar-grid>.day.empty-day:nth-child(7n+6){
-  background:#f7f1e8;
+  background:#faf7f1;
 }
 .calendar-event-wrap{display:flex;flex-direction:column;gap:4px;min-width:0}
 .calendar-wait-row{
