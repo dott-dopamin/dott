@@ -2813,3 +2813,61 @@ body.calendar-page .hero-sidebar .today-agenda .today-agenda-empty{
 .calendar-wait-title-field .field{width:100%;min-width:0;box-sizing:border-box}
 .calendar-detail-note.wait-converted-note>span{color:#405bb5;font-weight:700}
 .calendar-detail-note.wait-converted-note p{background:#f0f4ff;border:1px solid #d6e0fb;color:#344a85}
+
+
+/* DOTT main reservation page only: wide calendar + sticky information sidebar. */
+body.calendar-page .calendar-notices .card-head{gap:8px}
+body.calendar-page .calendar-notice-count{font-size:11px;color:var(--muted);white-space:nowrap}
+body.calendar-page .calendar-notice-row{display:grid;grid-template-columns:max-content minmax(0,1fr) 12px;gap:10px;align-items:center;width:100%;padding:13px 16px;background:transparent;border:0;border-bottom:1px solid var(--line);text-align:left;min-width:0}
+body.calendar-page .calendar-notice-row:last-child{border-bottom:0}
+body.calendar-page .calendar-notice-row:hover{background:#fff6ed}
+body.calendar-page .calendar-notice-row:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+body.calendar-page .calendar-notice-info{display:flex;flex-direction:column;min-width:0;gap:4px}
+body.calendar-page .calendar-notice-info strong{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+body.calendar-page .calendar-notice-info time,body.calendar-page .calendar-notice-dialog time{font-size:11px;color:var(--muted)}
+body.calendar-page .calendar-notice-arrow{color:#9b8a7d;font-size:20px;text-align:right}
+body.calendar-page .calendar-notice-dialog{width:min(620px,calc(100% - 32px));padding:0;margin:auto;color:var(--ink)}
+body.calendar-page .calendar-notice-dialog::backdrop{background:rgba(35,29,24,.42)}
+body.calendar-page .calendar-notice-dialog .calendar-detail-head{padding:18px 20px}
+body.calendar-page .calendar-notice-dialog .calendar-detail-body{padding:20px}
+body.calendar-page .calendar-notice-dialog .notice-content{font-size:14px;line-height:1.75;overflow-wrap:anywhere}
+body.calendar-page .calendar-notice-dialog .calendar-detail-head time{display:block;margin-top:6px}
+@media(min-width:1200px){
+  body.calendar-page .shell{width:calc(100% - 32px);max-width:1600px;overflow:visible}
+  body.calendar-page .shell>.topbar{border-radius:21px 21px 0 0}
+  body.calendar-page .shell>.footer{border-radius:0 0 21px 21px}
+  body.calendar-page .page.calendar-wide-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px 20px;align-items:start;padding:22px 24px 36px}
+  body.calendar-page .calendar-wide-layout>.hero.hero-with-overview{grid-column:1/-1;padding:0;border:0;display:block}
+  body.calendar-page .calendar-wide-layout>.hero .hero-heading{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+  body.calendar-page .calendar-wide-layout>.hero .hero-heading h1{font-size:28px;line-height:1.25;letter-spacing:-.8px;margin:0}
+  body.calendar-page .calendar-wide-layout>.hero .hero-intro-row{display:none}
+  body.calendar-page .calendar-wide-layout>.calendar-card{grid-column:1;min-width:0;margin:0}
+  body.calendar-page .calendar-wide-layout>.public-load-warning{grid-column:1/-1}
+  body.calendar-page .calendar-main-sidebar{grid-column:2;min-width:0;position:sticky;top:88px;max-height:calc(100vh - 104px);max-height:calc(100dvh - 104px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:12px}
+  body.calendar-page .calendar-main-sidebar>*{flex-shrink:0;min-width:0;margin:0}
+  body.calendar-page .calendar-main-sidebar .hero-sidebar .today-box.today-agenda{padding:14px;border:1px solid #8FCB9D;border-radius:14px;background:#EAF6EC}
+  body.calendar-page .calendar-main-sidebar .today-agenda .today-head::before{background:#4e9f67}
+  body.calendar-page .calendar-main-sidebar .today-agenda .today-head{gap:5px 7px;border-color:#cfe4d4}
+  body.calendar-page .calendar-main-sidebar .today-agenda .today-agenda-item + .today-agenda-item{border-color:#cfe4d4}
+  body.calendar-page .calendar-main-sidebar .today-agenda .count-badge{background:#f5fbf6;color:#386f49;border-color:#badcc2}
+  body.calendar-page .calendar-main-sidebar .card-head{padding:13px 15px}
+  body.calendar-page .calendar-main-sidebar .card-head h2{font-size:15px;font-weight:750}
+  body.calendar-page .calendar-main-sidebar .calendar-notice-row{padding:11px 13px;gap:8px}
+  body.calendar-page .calendar-guide .hero-copy{padding:14px 15px}
+  body.calendar-page .calendar-guide .hero-copy p{margin:0;font-size:13px;line-height:1.7;color:var(--muted);overflow-wrap:anywhere}
+  body.calendar-page .calendar-wide-layout .calendar-card .card-head.calendar-head-with-meta{grid-template-columns:minmax(0,1fr) max-content;gap:8px 12px}
+  body.calendar-page .calendar-wide-layout .calendar-heading-meta{grid-row:2;grid-column:1/-1;overflow:visible;white-space:normal;flex-wrap:wrap;justify-content:flex-start;gap:8px 12px}
+  body.calendar-page .calendar-wide-layout .calendar-head-with-meta .toolbar{grid-row:1;grid-column:2}
+  body.calendar-page .calendar-wide-layout .calendar-inline-count:first-child,body.calendar-page .calendar-wide-layout .calendar-inline-count:nth-child(2){flex:0 0 auto}
+  body.calendar-page .calendar-wide-layout .calendar-inline-categories{flex-wrap:wrap;flex:0 1 auto}
+}
+@media(min-width:1520px){
+  body.calendar-page .calendar-wide-layout .calendar-card .card-head.calendar-head-with-meta{grid-template-columns:max-content minmax(0,1fr) max-content;gap:12px}
+  body.calendar-page .calendar-wide-layout .calendar-heading-meta{grid-row:1;grid-column:2}
+  body.calendar-page .calendar-wide-layout .calendar-head-with-meta .toolbar{grid-row:1;grid-column:3}
+}
+@media(max-width:700px){
+  body.calendar-page .calendar-notice-row{padding:12px 11px;gap:8px}
+  body.calendar-page .calendar-notice-dialog .calendar-detail-head{padding:15px 16px}
+  body.calendar-page .calendar-notice-dialog .calendar-detail-body{padding:16px}
+}
