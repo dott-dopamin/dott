@@ -2788,7 +2788,7 @@ body.calendar-page .calendar-notice-dialog .calendar-detail-head time{display:bl
   body.calendar-page .shell>.footer{border-radius:0 0 21px 21px}
   body.calendar-page .page.calendar-wide-layout{display:block;padding:22px 24px 36px}
   body.calendar-page .calendar-main-columns{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start;min-width:0}
-  body.calendar-page .calendar-wide-layout>.hero.hero-with-overview{padding:0;border:0;display:block;margin:0 0 12px}
+  body.calendar-page .calendar-wide-layout>.hero.hero-with-overview{padding:0;border:0;display:block;margin:0 0 20px}
   body.calendar-page .calendar-wide-layout>.hero .hero-heading{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
   body.calendar-page .calendar-wide-layout>.hero .hero-heading h1{font-family:Pretendard,"Noto Sans KR",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:36px;font-weight:800!important;line-height:1.2;letter-spacing:-.8px!important;margin:0}
   body.calendar-page .calendar-wide-layout>.hero .hero-intro-row{display:none}
@@ -2799,6 +2799,11 @@ body.calendar-page .calendar-notice-dialog .calendar-detail-head time{display:bl
   body.calendar-page .calendar-main-sidebar>.hero-sidebar.calendar-overview{align-self:stretch;width:100%;max-width:none;margin:0}
   body.calendar-page .calendar-main-sidebar>.hero-sidebar .today-box.today-agenda{width:100%;max-width:none;margin:0}
   body.calendar-page .calendar-main-sidebar .hero-sidebar .today-box.today-agenda{padding:12px 14px 2px;border:0;border-radius:0;background:transparent;box-shadow:none}
+  /* Green emphasis confined to the agenda heading; keep the list borderless. */
+  body.calendar-page .calendar-main-sidebar .today-agenda .today-head::before{background:#59a67c}
+  body.calendar-page .calendar-main-sidebar .today-agenda .today-head strong{color:#327653}
+  body.calendar-page .calendar-main-sidebar .today-agenda .today-head small{color:#527e65}
+  body.calendar-page .calendar-main-sidebar .today-agenda .count-badge{color:#327653;background:#edf7ef;border-color:#c9e2d1}
   body.calendar-page .calendar-main-sidebar .card-head{padding:13px 15px}
   body.calendar-page .calendar-main-sidebar .card-head h2{font-size:15px;font-weight:750}
   body.calendar-page .calendar-main-sidebar .calendar-notice-row{padding:11px 13px;gap:8px}
@@ -2825,6 +2830,6 @@ body.calendar-page .calendar-notice-dialog .calendar-detail-head time{display:bl
 body.calendar-page .hero .hero-heading .hero-subtitle{font-size:14px;line-height:1.55;margin:6px 0 0;color:var(--muted);overflow-wrap:anywhere}
 body.calendar-page .hero .hero-heading .hero-subtitle.is-empty{display:none}
 @media(min-width:1200px){
-  body.calendar-page .calendar-wide-layout>.hero .hero-heading .hero-subtitle{display:block;min-height:22px;margin:0}
+  body.calendar-page .calendar-wide-layout>.hero .hero-heading .hero-subtitle{display:block;min-height:22px;margin:0;padding-inline-start:6px;box-sizing:border-box;max-width:100%;text-align:left}
   body.calendar-page .calendar-wide-layout>.hero .hero-heading .hero-subtitle.is-empty{display:block}
 }
