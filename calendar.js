@@ -2,7 +2,7 @@ const app=document.getElementById('app');
 let cursor=new Date();cursor.setDate(1);
 let schedules=[],scheduleWaits=[],notices=[],siteSettings=null;
 let calendarDetailScrollPad='';
-const DEFAULT_HERO={hero_badge:'◎ 전체 공개 일정',hero_title:'우리의 모든 일정을\n한눈에 확인하세요',hero_description:'월별 캘린더에서 예약 일정을 확인하고, 보드게임·머더미스터리·추리게임 보유 목록도 함께 살펴볼 수 있습니다.'};
+const DEFAULT_HERO={hero_badge:'◎ 전체 공개 일정',hero_title:'우리의 모든 일정을\n한눈에 확인하세요',hero_subtitle:'',hero_description:'월별 캘린더에서 예약 일정을 확인하고, 보드게임·머더미스터리·추리게임 보유 목록도 함께 살펴볼 수 있습니다.'};
 
 function monthEvents(){
   return schedules.filter(x=>{const d=new Date(x.event_date+'T00:00:00');return d.getFullYear()===cursor.getFullYear()&&d.getMonth()===cursor.getMonth()});
@@ -11,7 +11,7 @@ function monthEvents(){
 function render(){
   schedules=schedules.filter(x=>!x.wait_replaced);
   const me=monthEvents(),today=todayYmd(),te=schedules.filter(x=>x.event_date===today).sort((a,b)=>String(a.event_time||'99:99').localeCompare(String(b.event_time||'99:99'))),hero={...DEFAULT_HERO,...(siteSettings||{})};
-  app.innerHTML=`${nav('calendar')}<main class="page"><section class="hero hero-with-overview"><div class="hero-heading"><span class="eyebrow">${heroPublicHtml(hero.hero_badge)}</span><h1>${heroPublicHtml(hero.hero_title)}</h1></div><div class="hero-intro-row"><div class="hero-copy"><p>${heroPublicHtml(hero.hero_description)}</p></div><aside class="hero-sidebar calendar-overview" aria-label="오늘 일정 및 일정 현황"><div class="today-box today-agenda"><div class="today-head"><strong>오늘 일정</strong><small>${fmtDate(today)}</small><span class="count-badge">${te.length}건</span></div><div class="mini-events">${te.length?te.map(todayEventHtml).join(''):'<div class="today-agenda-empty">오늘 등록된 일정이 없습니다.</div>'}</div></div><div class="overview-stats" aria-label="일정 현황">
+  app.innerHTML=`${nav('calendar')}<main class="page"><section class="hero hero-with-overview"><div class="hero-heading"><span class="eyebrow">${heroPublicHtml(hero.hero_badge)}</span><h1>${heroPublicHtml(hero.hero_title)}</h1><p class="hero-subtitle${hero.hero_subtitle?'':' is-empty'}">${heroPublicHtml(hero.hero_subtitle||'')}</p></div><div class="hero-intro-row"><div class="hero-copy"><p>${heroPublicHtml(hero.hero_description)}</p></div><aside class="hero-sidebar calendar-overview" aria-label="오늘 일정 및 일정 현황"><div class="today-box today-agenda"><div class="today-head"><strong>오늘 일정</strong><small>${fmtDate(today)}</small><span class="count-badge">${te.length}건</span></div><div class="mini-events">${te.length?te.map(todayEventHtml).join(''):'<div class="today-agenda-empty">오늘 등록된 일정이 없습니다.</div>'}</div></div><div class="overview-stats" aria-label="일정 현황">
   <div class="overview-stat"><span class="overview-stat-label"><span aria-hidden="true">📅</span> 이번 달 일정</span><strong>${me.length}<small>건</small></strong></div>
   <div class="overview-stat"><span class="overview-stat-label"><span aria-hidden="true">🟢</span> 오늘 일정</span><strong>${te.length}<small>건</small></strong></div>
 </div><div class="legend"><div class="legend-title">🎨 카테고리 색상</div><div class="legend-row">${CFG.categories.map(c=>`<span class="legend-chip"><i class="dot" style="background:${c.color}"></i>${esc(c.label)}</span>`).join('')}</div></div></aside></div></section>
