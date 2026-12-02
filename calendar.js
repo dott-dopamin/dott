@@ -24,6 +24,7 @@ function render(){
 }
 
 const calendarWideMedia=window.matchMedia('(min-width:1200px)');
+const calendarMobileMedia=window.matchMedia('(max-width:900px)');
 function applyCalendarMainLayout(){
   const page=app.querySelector('main.page');
   const hero=page?.querySelector('.hero-with-overview');
@@ -35,15 +36,23 @@ function applyCalendarMainLayout(){
   const copy=page.querySelector('.hero-copy');
   if(!cal||!notice||!overview||!copy)return;
   let sidebar=page.querySelector('.calendar-main-sidebar');
+  let guide=page.querySelector('.calendar-guide');
+  const ensureGuide=()=>{
+    if(!guide){
+      guide=document.createElement('section');
+      guide.className='card calendar-guide';
+      guide.innerHTML='<div class="card-head"><h2>도트 이용 안내</h2></div>';
+    }
+    guide.append(copy);
+    return guide;
+  };
   if(calendarWideMedia.matches){
     if(!sidebar){
       sidebar=document.createElement('aside');
       sidebar.className='calendar-main-sidebar';
       sidebar.setAttribute('aria-label','오늘 일정, 공지 및 이용 안내');
-      const guide=document.createElement('section');
-      guide.className='card calendar-guide';
-      guide.innerHTML='<div class="card-head"><h2>도트 이용 안내</h2></div>';
-      guide.append(copy);
+      guide=ensureGuide();
+      guide.classList.remove('section');
       sidebar.append(overview,guide,notice);
       const columns=document.createElement('div');
       columns.className='calendar-main-columns';
@@ -53,16 +62,28 @@ function applyCalendarMainLayout(){
     page.classList.add('calendar-wide-layout');
   }else{
     if(sidebar){
-      intro.append(copy,overview);
+      intro.append(overview);
       const columns=page.querySelector('.calendar-main-columns');
       if(columns){columns.before(cal,notice);columns.remove()}
       else{cal.after(notice);sidebar.remove()}
     }
     page.classList.remove('calendar-wide-layout');
+    if(calendarMobileMedia.matches){
+      guide=ensureGuide();
+      guide.classList.add('section');
+      cal.after(guide);
+      intro.append(overview);
+    }else{
+      intro.prepend(copy);
+      intro.append(overview);
+      guide?.remove();
+    }
   }
 }
-if(calendarWideMedia.addEventListener)calendarWideMedia.addEventListener('change',applyCalendarMainLayout);
-else calendarWideMedia.addListener(applyCalendarMainLayout);
+for(const media of [calendarWideMedia,calendarMobileMedia]){
+  if(media.addEventListener)media.addEventListener('change',applyCalendarMainLayout);
+  else media.addListener(applyCalendarMainLayout);
+}
 
 function waitsForSchedule(scheduleId){
   return scheduleWaits
