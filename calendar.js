@@ -47,15 +47,19 @@ function applyCalendarMainLayout(){
       guide.className='card calendar-guide';
       guide.innerHTML='<div class="card-head"><h2>도트 이용 안내</h2></div>';
       guide.append(copy);
-      sidebar.append(overview,notice,guide);
-      cal.after(sidebar);
+      sidebar.append(overview,guide,notice);
+      const columns=document.createElement('div');
+      columns.className='calendar-main-columns';
+      cal.before(columns);
+      columns.append(cal,sidebar);
     }
     page.classList.add('calendar-wide-layout');
   }else{
     if(sidebar){
       intro.append(copy,overview);
-      cal.after(notice);
-      sidebar.remove();
+      const columns=page.querySelector('.calendar-main-columns');
+      if(columns){columns.before(cal,notice);columns.remove()}
+      else{cal.after(notice);sidebar.remove()}
     }
     page.classList.remove('calendar-wide-layout');
   }
