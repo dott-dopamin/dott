@@ -2797,11 +2797,7 @@ body.calendar-page .calendar-notice-dialog .calendar-detail-head time{display:bl
   body.calendar-page .calendar-main-sidebar>*{flex-shrink:0;align-self:stretch;width:100%;max-width:none;min-width:0;margin:0}
   body.calendar-page .calendar-main-sidebar>.hero-sidebar.calendar-overview{align-self:stretch;width:100%;max-width:none;margin:0}
   body.calendar-page .calendar-main-sidebar>.hero-sidebar .today-box.today-agenda{width:100%;max-width:none;margin:0}
-  body.calendar-page .calendar-main-sidebar .hero-sidebar .today-box.today-agenda{padding:14px;border:1px solid #8FCB9D;border-radius:14px;background:#EAF6EC}
-  body.calendar-page .calendar-main-sidebar .today-agenda .today-head::before{background:#4e9f67}
-  body.calendar-page .calendar-main-sidebar .today-agenda .today-head{gap:5px 7px;border-color:#cfe4d4}
-  body.calendar-page .calendar-main-sidebar .today-agenda .today-agenda-item + .today-agenda-item{border-color:#cfe4d4}
-  body.calendar-page .calendar-main-sidebar .today-agenda .count-badge{background:#f5fbf6;color:#386f49;border-color:#badcc2}
+  body.calendar-page .calendar-main-sidebar .hero-sidebar .today-box.today-agenda{padding:12px 14px 2px;border:0;border-radius:0;background:transparent;box-shadow:none}
   body.calendar-page .calendar-main-sidebar .card-head{padding:13px 15px}
   body.calendar-page .calendar-main-sidebar .card-head h2{font-size:15px;font-weight:750}
   body.calendar-page .calendar-main-sidebar .calendar-notice-row{padding:11px 13px;gap:8px}
@@ -2822,4 +2818,12 @@ body.calendar-page .calendar-notice-dialog .calendar-detail-head time{display:bl
   body.calendar-page .calendar-notice-row{padding:12px 11px;gap:8px}
   body.calendar-page .calendar-notice-dialog .calendar-detail-head{padding:15px 16px}
   body.calendar-page .calendar-notice-dialog .calendar-detail-body{padding:16px}
+}
+
+/* Homepage subtitle: independent of the sidebar usage guide. */
+body.calendar-page .hero .hero-heading .hero-subtitle{font-size:14px;line-height:1.55;margin:6px 0 0;color:var(--muted);overflow-wrap:anywhere}
+body.calendar-page .hero .hero-heading .hero-subtitle.is-empty{display:none}
+@media(min-width:1200px){
+  body.calendar-page .calendar-wide-layout>.hero .hero-heading .hero-subtitle{display:block;min-height:22px;margin:0}
+  body.calendar-page .calendar-wide-layout>.hero .hero-heading .hero-subtitle.is-empty{display:block}
 }
