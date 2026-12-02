@@ -2752,7 +2752,7 @@ body.calendar-page .calendar-notice-dialog .calendar-detail-head time{display:bl
   body.calendar-page .calendar-main-sidebar>*{flex-shrink:0;align-self:stretch;width:100%;max-width:none;min-width:0;margin:0}
   body.calendar-page .calendar-main-sidebar>.hero-sidebar.calendar-overview{align-self:stretch;width:100%;max-width:none;margin:0}
   body.calendar-page .calendar-main-sidebar>.hero-sidebar .today-box.today-agenda{width:100%;max-width:none;margin:0}
-  body.calendar-page .calendar-main-sidebar .hero-sidebar .today-box.today-agenda{padding:0 14px 2px;border:0;border-radius:0;background:transparent;box-shadow:none}
+  body.calendar-page .calendar-main-sidebar .hero-sidebar .today-box.today-agenda{padding:0 0 2px;box-sizing:border-box;border:0;border-radius:0;background:transparent;box-shadow:none}
   /* Green emphasis confined to the agenda heading; keep the list borderless. */
   body.calendar-page .calendar-main-sidebar .today-agenda .today-head{background:#40825f;border-bottom:0;border-radius:4px;padding:9px 10px;gap:5px 8px}
   body.calendar-page .calendar-main-sidebar .today-agenda .today-head::before{background:#fff}
