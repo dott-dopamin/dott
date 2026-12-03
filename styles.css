@@ -2768,12 +2768,14 @@ body.calendar-page .calendar-notice-dialog .calendar-detail-head time{display:bl
   body.calendar-page .calendar-wide-layout .calendar-card .card-head.calendar-head-with-meta{grid-template-columns:minmax(0,1fr) max-content;gap:8px 12px}
   body.calendar-page .calendar-wide-layout .calendar-heading-meta{grid-row:2;grid-column:1/-1;overflow:visible;white-space:normal;flex-wrap:wrap;justify-content:flex-start;gap:8px 12px}
   body.calendar-page .calendar-wide-layout .calendar-head-with-meta .toolbar{grid-row:1;grid-column:2}
-  body.calendar-page .calendar-wide-layout .calendar-inline-count:first-child,body.calendar-page .calendar-wide-layout .calendar-inline-count:nth-child(2){flex:0 0 auto}
-  body.calendar-page .calendar-wide-layout .calendar-inline-categories{flex-wrap:wrap;flex:0 1 auto}
+  body.calendar-page .calendar-wide-layout .calendar-inline-count:first-child{flex:0 0 106px;white-space:nowrap}
+  body.calendar-page .calendar-wide-layout .calendar-inline-count:nth-child(2){flex:0 0 84px;white-space:nowrap}
+  body.calendar-page .calendar-wide-layout .calendar-inline-categories{flex-wrap:nowrap;flex:0 0 auto}
 }
 @media(min-width:1520px){
-  body.calendar-page .calendar-wide-layout .calendar-card .card-head.calendar-head-with-meta{grid-template-columns:max-content minmax(0,1fr) max-content;gap:12px}
-  body.calendar-page .calendar-wide-layout .calendar-heading-meta{grid-row:1;grid-column:2}
+  /* Reserve the same month-title width for January through December. */
+  body.calendar-page .calendar-wide-layout .calendar-card .card-head.calendar-head-with-meta{grid-template-columns:120px minmax(0,1fr) 132px;gap:12px}
+  body.calendar-page .calendar-wide-layout .calendar-heading-meta{grid-row:1;grid-column:2;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap}
   body.calendar-page .calendar-wide-layout .calendar-head-with-meta .toolbar{grid-row:1;grid-column:3}
 }
 @media(max-width:700px){
