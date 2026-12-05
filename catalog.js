@@ -20,9 +20,9 @@ function filterHtml(mobilePilot=false){
   return base+diff+genre;
 }
 
-// Deduction-only layout pilot. Other catalogs retain their existing markup.
+// Approved wide catalog layout for opted-in pages; boardgame retains its existing markup.
 function deductionPilotHtml(title,desc){
-  return `${nav(kind)}<main class="page catalog-page deduction-page deduction-pilot">
+  return `${nav(kind)}<main class="page catalog-page ${kind}-page deduction-pilot">
     <section class="hero"><span class="eyebrow">🎲 보유 현황</span><h1>${title} 리스트</h1><p>${nl2br(desc)}</p></section>
     <div class="deduction-columns">
       <aside class="deduction-filter-sidebar" aria-label="게임 검색 및 필터">
@@ -31,8 +31,8 @@ function deductionPilotHtml(title,desc){
           <div class="deduction-filter-actions"><button class="btn" type="button" id="deductionFilterReset">필터 초기화</button></div>
         </section>
       </aside>
-      <section class="card deduction-list" aria-label="추리게임 목록">
-        <div class="card-head deduction-list-head"><div class="catalog-meta"><span class="deduction-total">전체 <b>${items.length}개</b></span><span id="count" aria-live="polite"></span></div></div>
+      <section class="card deduction-list" aria-label="${title} 목록">
+        <div class="card-head deduction-list-head"><div class="catalog-meta"><span class="deduction-total">전체 <b>${items.length}개</b></span><span id="count" aria-live="polite"></span></div>${murderNoticeHtml()}</div>
         <div id="catalogContent"></div>
       </section>
     </div>
@@ -42,7 +42,7 @@ function deductionPilotHtml(title,desc){
 function render(){
   const [title,defaultDesc]=labels[kind];
   const desc=(settings&&settings[descriptionKeys[kind]])||defaultDesc;
-  const pilot=kind==='deduction'&&document.body.dataset.catalogLayout==='pilot';
+  const pilot=['deduction','murder'].includes(kind)&&document.body.dataset.catalogLayout==='pilot';
   if(pilot)app.innerHTML=deductionPilotHtml(title,desc);
   else app.innerHTML=`${nav(kind)}<main class="page catalog-page ${kind}-page"><section class="hero"><span class="eyebrow">🎲 보유 현황</span><h1>${title} 리스트</h1><p>${nl2br(desc)}</p><div class="stat-row"><span class="stat-pill"><span class="stat-label">전체</span><b>${items.length}개</b></span>${murderNoticeHtml()}${recommendOpenHtml()}</div></section><section class="section"><div class="filters">${filterHtml()}</div><div class="catalog-meta"><span id="count"></span></div><div id="catalogContent"></div></section></main>${footer()}`;
   ['q','ownerQ','players','difficulty','genre'].forEach(id=>{const el=document.getElementById(id);if(el)el.oninput=paint});
@@ -51,6 +51,7 @@ function render(){
     Object.entries(fields).forEach(([id,label])=>document.getElementById(id)?.setAttribute('aria-label',label));
     const toggle=document.getElementById('deductionMobileToggle');
     const card=toggle.closest('.deduction-filter-card');
+    toggle.setAttribute('aria-controls',['ownerQ','players','difficulty','genre','deductionFilterReset'].filter(id=>document.getElementById(id)).join(' '));
     const syncActiveFilters=()=>{
       const n=['ownerQ','players','difficulty','genre'].filter(id=>document.getElementById(id)?.value.trim()).length;
       const badge=toggle.querySelector('.deduction-toggle-count');
