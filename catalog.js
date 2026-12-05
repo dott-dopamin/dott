@@ -20,7 +20,7 @@ function filterHtml(mobilePilot=false){
   return base+diff+genre;
 }
 
-// Approved wide catalog layout for opted-in pages; boardgame retains its existing markup.
+// Approved wide catalog layout for all opted-in game pages.
 function deductionPilotHtml(title,desc){
   return `${nav(kind)}<main class="page catalog-page ${kind}-page deduction-pilot">
     <section class="hero"><span class="eyebrow">🎲 보유 현황</span><h1>${title} 리스트</h1><p>${nl2br(desc)}</p></section>
@@ -32,7 +32,7 @@ function deductionPilotHtml(title,desc){
         </section>
       </aside>
       <section class="card deduction-list" aria-label="${title} 목록">
-        <div class="card-head deduction-list-head"><div class="catalog-meta"><span class="deduction-total">전체 <b>${items.length}개</b></span><span id="count" aria-live="polite"></span></div>${murderNoticeHtml()}</div>
+        <div class="card-head deduction-list-head"><div class="catalog-meta"><span class="deduction-total">전체 <b>${items.length}개</b></span><span id="count" aria-live="polite"></span></div>${murderNoticeHtml()}${recommendOpenHtml()}</div>
         <div id="catalogContent"></div>
       </section>
     </div>
@@ -42,7 +42,7 @@ function deductionPilotHtml(title,desc){
 function render(){
   const [title,defaultDesc]=labels[kind];
   const desc=(settings&&settings[descriptionKeys[kind]])||defaultDesc;
-  const pilot=['deduction','murder'].includes(kind)&&document.body.dataset.catalogLayout==='pilot';
+  const pilot=['deduction','murder','boardgame'].includes(kind)&&document.body.dataset.catalogLayout==='pilot';
   if(pilot)app.innerHTML=deductionPilotHtml(title,desc);
   else app.innerHTML=`${nav(kind)}<main class="page catalog-page ${kind}-page"><section class="hero"><span class="eyebrow">🎲 보유 현황</span><h1>${title} 리스트</h1><p>${nl2br(desc)}</p><div class="stat-row"><span class="stat-pill"><span class="stat-label">전체</span><b>${items.length}개</b></span>${murderNoticeHtml()}${recommendOpenHtml()}</div></section><section class="section"><div class="filters">${filterHtml()}</div><div class="catalog-meta"><span id="count"></span></div><div id="catalogContent"></div></section></main>${footer()}`;
   ['q','ownerQ','players','difficulty','genre'].forEach(id=>{const el=document.getElementById(id);if(el)el.oninput=paint});
