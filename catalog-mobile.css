@@ -1,0 +1,50 @@
+/* DOTT mobile catalog shared sizing — reference: murder notice button.
+   Only the opted-in public game pages; desktop and admin are unaffected. */
+@media(max-width:900px){
+  body[data-catalog-layout="pilot"]{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body[data-catalog-layout="pilot"] .deduction-pilot .deduction-list-head{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;
+    min-height:47px;padding:10px 12px;gap:6px;box-sizing:border-box;
+  }
+  body[data-catalog-layout="pilot"] .deduction-pilot .deduction-list-head .catalog-meta{
+    display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;
+    flex:0 1 auto;min-width:0;margin:0;gap:10px;font-size:11px;line-height:1.2;
+    white-space:nowrap;font-variant-numeric:tabular-nums;
+  }
+  body[data-catalog-layout="pilot"] .deduction-pilot .deduction-list-head .deduction-total{
+    font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap;
+  }
+  body[data-catalog-layout="pilot"] .deduction-pilot .deduction-list-head #count{
+    font-size:11px;font-weight:400;line-height:1.2;padding-left:10px;
+  }
+  body[data-catalog-layout="pilot"] .deduction-pilot .deduction-list-head :is(.notice-open-btn,.recommend-open-btn){
+    display:inline-flex!important;align-items:center;justify-content:center;
+    flex:0 0 144px;width:144px!important;min-width:0!important;max-width:100%;
+    height:26px!important;min-height:26px!important;box-sizing:border-box;
+    margin:0 0 0 auto!important;padding:7px 11px!important;border:0!important;
+    border-radius:999px!important;font-size:12px!important;font-weight:800!important;
+    line-height:1!important;white-space:nowrap!important;text-align:center;
+  }
+  body[data-catalog-layout="pilot"] .deduction-pilot .deduction-filter-heading{min-height:38px;font-size:14px;line-height:1.35}
+  body[data-catalog-layout="pilot"] .deduction-pilot .deduction-filter-card .filters .field{min-height:40px!important;font-size:13px!important}
+  body[data-catalog-layout="pilot"] .deduction-pilot .filters .deduction-mobile-toggle{min-height:38px;font-size:12px;line-height:1.2}
+}
+@media(max-width:700px){
+  body[data-catalog-layout="pilot"] .deduction-pilot .catalog-kind-table th{font-size:6.7px!important;line-height:1.2!important;letter-spacing:-.28px!important}
+  body[data-catalog-layout="pilot"] .deduction-pilot .catalog-kind-table td,
+  body[data-catalog-layout="pilot"] .deduction-pilot .catalog-kind-table .catalog-owner,
+  body[data-catalog-layout="pilot"] .deduction-pilot .catalog-kind-table .catalog-note{font-size:7.2px!important;line-height:1.2!important}
+  body[data-catalog-layout="pilot"] .deduction-pilot .catalog-kind-table .catalog-name-text{font-size:7.2px!important;line-height:1.22!important}
+  body[data-catalog-layout="pilot"] .deduction-pilot .catalog-kind-table .owner-count{font-size:7px!important;line-height:1.15!important}
+  body[data-catalog-layout="pilot"] .deduction-pilot .catalog-kind-table .catalog-status{font-size:6.9px!important}
+  body[data-catalog-layout="pilot"] .deduction-pilot .catalog-kind-table :is(.online-murder-badge,.boardgame-expansion-badge){font-size:6.8px!important}
+}
+@media(max-width:360px){
+  body[data-catalog-layout="pilot"] .deduction-pilot .deduction-list-head{padding-inline:8px;gap:5px}
+  body[data-catalog-layout="pilot"] .deduction-pilot .deduction-list-head .catalog-meta{gap:6px}
+  body[data-catalog-layout="pilot"] .deduction-pilot .deduction-list-head #count{padding-left:6px}
+  body[data-catalog-layout="pilot"] .deduction-pilot .deduction-list-head :is(.notice-open-btn,.recommend-open-btn){flex-basis:134px;width:134px!important;padding-inline:7px!important;font-size:11px!important}
+}
+@media(max-width:310px){
+  body[data-catalog-layout="pilot"] .deduction-pilot .deduction-list-head{flex-wrap:wrap}
+}
