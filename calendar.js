@@ -359,10 +359,16 @@ function openCalendarDetail(e){
     document.body.classList.remove('calendar-detail-open');
     document.body.style.paddingRight=calendarDetailScrollPad;
   };
-  const scrollbarWidth=window.innerWidth-document.documentElement.clientWidth;
-  calendarDetailScrollPad=document.body.style.paddingRight;
-  if(scrollbarWidth>0)document.body.style.paddingRight=scrollbarWidth+'px';
-  document.body.classList.add('calendar-detail-open');
+  // v13: compensate only for actual width gained on locking scroll.
+  // The desktop root already reserves its scrollbar gutter.
+  if(!document.body.classList.contains('calendar-detail-open')){
+    calendarDetailScrollPad=document.body.style.paddingRight;
+    const beforeWidth=document.body.getBoundingClientRect().width;
+    const beforePad=parseFloat(getComputedStyle(document.body).paddingRight)||0;
+    document.body.classList.add('calendar-detail-open');
+    const gainedWidth=document.body.getBoundingClientRect().width-beforeWidth;
+    if(gainedWidth>0)document.body.style.paddingRight=(beforePad+gainedWidth)+'px';
+  }
   back.classList.add('open');
   back.querySelector('.calendar-detail-close').onclick=close;
   back.querySelector('[data-detail-wait]')?.addEventListener('click',()=>{close();openScheduleWaitModal(e.id)});
