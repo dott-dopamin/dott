@@ -1,1 +1,74 @@
-<!doctype html><html lang="ko"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DOTT 예약 현황</title><link rel="stylesheet" href="styles.css?v=20261203-fixed-calendar-meta-v3"></head><body class="calendar-page"><div class="shell" id="app"></div><script src="bootstrap.js?v=20261205-baekseok-iframe-v1" data-entry="calendar.js?entry=20261203-mobile-reorder-v2"></script></body></html>
+<!doctype html><html lang="ko"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DOTT 예약 현황</title><link rel="stylesheet" href="styles.css?v=20261203-fixed-calendar-meta-v3"><style id="calendar-admin-palette-v1">
+/* DOTT calendar-only admin palette trial · 2026-12-05 · v1.
+   Remove this style block to revert. Shared styles, geometry, JS and badge/category/status colors remain unchanged. */
+html:has(body.calendar-page){background:#f2f5fa}
+body.calendar-page{
+  --bg:#f2f5fa;--paper:#f4f7fb;--paper2:#f8fafd;
+  --ink:#21334b;--muted:#6e7e92;--line:#dce4ef;
+  --accent:#4168b1;--shadow:0 8px 28px rgba(38,63,96,.055);
+  --calendar-navy:#1d314d;--calendar-blue:#4168b1;
+  --calendar-surface:#fff;--calendar-head:#fafbfd;
+  --calendar-hover:#eff4fb;--calendar-button-border:#d4deeb;
+}
+body.calendar-page .topbar{background:var(--calendar-navy);border-bottom-color:var(--calendar-navy);color:#fff}
+body.calendar-page .topbar .brand{color:#fff}
+body.calendar-page .topbar .brand strong{color:#fff}
+body.calendar-page .topbar .brand small{color:#bbcadc}
+body.calendar-page .topbar .brand-mark{background:#5578b5;color:#fff}
+body.calendar-page .topbar .nav a{color:#e5ecfb}
+body.calendar-page .topbar .nav a:hover,
+body.calendar-page .topbar .nav a.active{background:#e8f0fc;color:#315b98}
+body.calendar-page .topbar .admin-link{background:#2b425e;border-color:#456080;color:#e5ecfb}
+body.calendar-page .topbar .admin-link:hover{background:#385574}
+body.calendar-page .page > .hero .hero-heading > h1{color:var(--ink)!important}
+body.calendar-page .card{background:var(--calendar-surface);border-color:var(--line)}
+body.calendar-page .card .card-head{background:var(--calendar-head);border-bottom-color:#e1e8f2}
+body.calendar-page .card-head h2{color:#273b56}
+body.calendar-page .btn{background:#fff;border-color:var(--calendar-button-border);color:#38516f}
+body.calendar-page .btn:hover:not(:disabled){background:var(--calendar-hover);border-color:#9db5d6;color:#254979}
+body.calendar-page .btn.primary{background:var(--calendar-blue);border-color:var(--calendar-blue);color:#fff}
+body.calendar-page .btn.primary:hover:not(:disabled){background:#345995;border-color:#345995;color:#fff}
+body.calendar-page .btn.danger{color:#b44242}
+body.calendar-page .btn.ghost{background:transparent}
+body.calendar-page .dow:not(.friday-priority){background:#f1f5fa}
+body.calendar-page .calendar-grid>.day:not(.friday-priority):not(.empty-day){background:#fff}
+body.calendar-page .calendar-grid>.day.empty-day:not(:nth-child(7n+6)){background:#f1f5fa}
+ /* Keep the original opaque backing under the existing translucent category event cards. */
+body.calendar-page .calendar-grid>.day{--calendar-event-base:#fffefa}
+body.calendar-page .calendar-inline-count,
+body.calendar-page .calendar-inline-category{color:#5d6a7f}
+body.calendar-page .calendar-inline-count b{color:var(--ink)}
+body.calendar-page .calendar-inline-divider{background:var(--line)}
+body.calendar-page .hero-sidebar .today-agenda .today-agenda-name,
+body.calendar-page .mobile-summary-counts b{color:var(--ink)}
+body.calendar-page .hero-sidebar .today-agenda .today-agenda-info,
+body.calendar-page .hero-sidebar .today-agenda .today-agenda-empty{color:#52657d}
+body.calendar-page .hero-sidebar .today-agenda .today-agenda-item + .today-agenda-item{border-top-color:var(--line)}
+body.calendar-page .mobile-calendar-summary{background:#fff;border-color:var(--line);color:#5d6a7f}
+body.calendar-page .mobile-summary-counts{border-left-color:var(--line)}
+body.calendar-page .calendar-notice-row:hover{background:var(--calendar-hover)}
+body.calendar-page .calendar-notice-arrow{color:#718197}
+body.calendar-page .notice-badge:not(.pin){color:#2f2a25}
+body.calendar-page .calendar-detail-backdrop,
+body.calendar-page .calendar-wait-backdrop,
+body.calendar-page .calendar-notice-dialog::backdrop{background:rgba(29,49,77,.42)}
+/* Leave the detail surface itself intact to preserve translucent category badge colors. */
+body.calendar-page .calendar-detail-head h3{color:var(--ink)}
+body.calendar-page .calendar-detail-head h3.is-cancelled-text{color:#8b7f76}
+body.calendar-page .calendar-detail-close,
+body.calendar-page .calendar-wait-close{color:#38516f;border-color:var(--calendar-button-border)}
+body.calendar-page .calendar-detail-row{border-bottom-color:#e7edf4}
+body.calendar-page .calendar-detail-row>span,
+body.calendar-page .calendar-detail-note:not(.is-moved-note):not(.wait-converted-note)>span{color:#6e7e92}
+body.calendar-page .calendar-detail-row>b{color:var(--ink)}
+body.calendar-page .calendar-detail-note:not(.is-moved-note):not(.wait-converted-note) p{background:#f1f5fa;color:#33455d}
+body.calendar-page .calendar-wait-guide{color:#5d6a7f}
+body.calendar-page .field:focus{border-color:#5a80ba;box-shadow:0 0 0 3px rgba(74,112,177,.13)}
+body.calendar-page .footer{background:#fff;border-top-color:var(--line);color:#6e7e92}
+@media(max-width:1199px){
+  body.calendar-page .hero-sidebar .today-agenda .today-head{border-bottom-color:var(--line)}
+  body.calendar-page .hero-sidebar .today-agenda .today-head strong{color:var(--ink)}
+  body.calendar-page .hero-sidebar .today-agenda .today-head small{color:#52657d}
+}
+/* Original badge rules, green agenda emphasis, Friday priority and state colors are intentionally retained. */
+</style></head><body class="calendar-page"><div class="shell" id="app"></div><script src="bootstrap.js?v=20261205-baekseok-iframe-v1" data-entry="calendar.js?entry=20261203-mobile-reorder-v2"></script></body></html>
