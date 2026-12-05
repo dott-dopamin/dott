@@ -71,4 +71,26 @@ body.calendar-page .footer{background:#fff;border-top-color:var(--line);color:#6
   body.calendar-page .hero-sidebar .today-agenda .today-head small{color:#52657d}
 }
 /* Original badge rules, green agenda emphasis, Friday priority and state colors are intentionally retained. */
+
+/* DOTT calendar palette v2 · 2026-12-05 · four requested refinements only. */
+body.calendar-page .hero .eyebrow{
+  background:#e8f0fc;color:#315b98;
+}
+body.calendar-page .hero .eyebrow *{color:inherit!important}
+body.calendar-page .calendar-card .card-head{
+  border-bottom:1px solid #bfcddd;
+}
+body.calendar-page .calendar-grid>.dow.friday-priority{
+  background:#e2eaf5;color:#395677;
+}
+body.calendar-page .calendar-grid>.day.friday-priority{
+  background:#f0f4fa;
+}
+body.calendar-page .calendar-grid>.day.empty-day:nth-child(7n+6){
+  background:#eaf0f7;
+}
+body.calendar-page .notice-badge.pin{
+  background:#dce8fa;color:#345995;
+}
+/* Keep category event backing, ordinary notice badges and all status badges unchanged. */
 </style></head><body class="calendar-page"><div class="shell" id="app"></div><script src="bootstrap.js?v=20261205-baekseok-iframe-v1" data-entry="calendar.js?entry=20261203-mobile-reorder-v2"></script></body></html>
