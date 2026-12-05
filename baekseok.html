@@ -6,35 +6,49 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>DOTT 백석공방 예약</title>
+  <title>DOTT 백석공방</title>
   <link rel="stylesheet" href="styles.css?v=20261203-fixed-calendar-meta-v3">
   <style>
     /* Only the Baekseok wrapper: keep the DOTT navigation outside the external page. */
     body.baekseok-page .shell{display:flex;flex-direction:column;min-height:0;height:calc(100vh - 44px);height:calc(100dvh - 44px)}
     body.baekseok-page .shell>.topbar,body.baekseok-page .shell>.footer{flex:0 0 auto}
     body.baekseok-page .baekseok-main{display:flex;flex:1 1 0;flex-direction:column;min-height:0;min-width:0;padding:0}
-    body.baekseok-page .baekseok-tools{flex:0 0 auto;display:flex;justify-content:flex-end;padding:7px 16px;border-bottom:1px solid var(--line)}
-    body.baekseok-page .baekseok-tools a{font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
     body.baekseok-page .baekseok-frame{display:block;flex:1 1 0;min-height:0;width:100%;border:0;background:#fff}
     @media(min-width:1200px){
       body.baekseok-page .shell{width:calc(100% - 32px);max-width:1600px}
     }
     @media(max-width:900px){
       body.baekseok-page .shell{height:100vh;height:100dvh}
-      body.baekseok-page .baekseok-tools{padding:6px 12px}
       body.baekseok-page .shell>.footer{display:none}
+    }
+
+    /* DOTT Baekseok wrapper v2: match the approved calendar palette, not the cross-origin iframe. */
+    html:has(body.baekseok-page){background:#f2f5fa}
+    body.baekseok-page{--bg:#f2f5fa;--paper:#ffffff;--ink:#21334b;--muted:#6e7e92;--line:#dce4ef;--accent:#4168b1;--shadow:0 8px 28px rgba(38,63,96,.055)}
+    body.baekseok-page .shell{background:#fff}
+    body.baekseok-page .topbar{background:#1d314d;border-bottom-color:#1d314d;color:#fff}
+    body.baekseok-page .topbar .brand,body.baekseok-page .topbar .brand strong{color:#fff}
+    body.baekseok-page .topbar .brand small{color:#bbcadc}
+    body.baekseok-page .topbar .brand-mark{background:#5578b5;color:#fff}
+    body.baekseok-page .topbar .nav a{color:#e5ecfb}
+    body.baekseok-page .topbar .nav a:hover,body.baekseok-page .topbar .nav a.active{background:#e8f0fc;color:#315b98}
+    body.baekseok-page .topbar .admin-link{background:#2b425e;border-color:#456080;color:#e5ecfb}
+    body.baekseok-page .topbar .admin-link:hover{background:#385574}
+    body.baekseok-page .footer{background:#fff;border-top-color:var(--line);color:#6e7e92}
+    @media(max-width:700px){
+      body.baekseok-page .topbar .nav{grid-template-columns:minmax(0,4.5fr) minmax(0,4.2fr) minmax(0,4.2fr) minmax(0,6.2fr) minmax(0,4.2fr)!important}
+      body.baekseok-page .topbar .nav a{font-size:clamp(11px,3.2vw,13px)!important;letter-spacing:-.2px!important}
     }
   </style>
 </head>
 <body class="baekseok-page">
   <div class="shell" id="app">
     <main class="baekseok-main">
-      <div class="baekseok-tools"><a href="https://hapikl.github.io/taraehyanggi.github.io/" target="_blank" rel="noopener noreferrer">원본 사이트 열기 ↗</a></div>
       <iframe class="baekseok-frame" src="https://hapikl.github.io/taraehyanggi.github.io/" title="백석공방 예약" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </main>
   </div>
   <script src="config.js?v=20261202-wait-murder-v1"></script>
-  <script src="common.js?nav=20261205-baekseok-iframe-v1&amp;v=dott-20261202-wait-murder-v1"></script>
+  <script src="common.js?nav=20261205-baekseok-theme-v2&amp;v=dott-20261202-wait-murder-v1"></script>
   <script>
     const wrapper=document.getElementById('app');
     wrapper.insertAdjacentHTML('afterbegin',nav('baekseok'));
