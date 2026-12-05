@@ -20,11 +20,40 @@ function filterHtml(){
   return base+diff+genre;
 }
 
+// Deduction-only layout pilot. Other catalogs retain their existing markup.
+function deductionPilotHtml(title,desc){
+  return `${nav(kind)}<main class="page catalog-page deduction-page deduction-pilot">
+    <section class="hero"><span class="eyebrow">🎲 보유 현황</span><h1>${title} 리스트</h1><p>${nl2br(desc)}</p></section>
+    <div class="deduction-columns">
+      <aside class="deduction-filter-sidebar" aria-label="게임 검색 및 필터">
+        <section class="card deduction-filter-card"><h2 class="deduction-filter-heading">게임 검색 및 필터</h2>
+          <div class="filters">${filterHtml()}</div>
+          <div class="deduction-filter-actions"><button class="btn" type="button" id="deductionFilterReset">필터 초기화</button></div>
+        </section>
+      </aside>
+      <section class="deduction-list" aria-labelledby="deduction-list-title">
+        <div class="deduction-list-head"><h2 id="deduction-list-title">추리게임 목록</h2><div class="catalog-meta"><span>전체 <b>${items.length}개</b></span><span id="count" aria-live="polite"></span></div></div>
+        <div id="catalogContent"></div>
+      </section>
+    </div>
+  </main>${footer()}`;
+}
+
 function render(){
   const [title,defaultDesc]=labels[kind];
   const desc=(settings&&settings[descriptionKeys[kind]])||defaultDesc;
-  app.innerHTML=`${nav(kind)}<main class="page catalog-page ${kind}-page"><section class="hero"><span class="eyebrow">🎲 보유 현황</span><h1>${title} 리스트</h1><p>${nl2br(desc)}</p><div class="stat-row"><span class="stat-pill"><span class="stat-label">전체</span><b>${items.length}개</b></span>${murderNoticeHtml()}${recommendOpenHtml()}</div></section><section class="section"><div class="filters">${filterHtml()}</div><div class="catalog-meta"><span id="count"></span></div><div id="catalogContent"></div></section></main>${footer()}`;
+  const pilot=kind==='deduction'&&document.body.dataset.catalogLayout==='pilot';
+  if(pilot)app.innerHTML=deductionPilotHtml(title,desc);
+  else app.innerHTML=`${nav(kind)}<main class="page catalog-page ${kind}-page"><section class="hero"><span class="eyebrow">🎲 보유 현황</span><h1>${title} 리스트</h1><p>${nl2br(desc)}</p><div class="stat-row"><span class="stat-pill"><span class="stat-label">전체</span><b>${items.length}개</b></span>${murderNoticeHtml()}${recommendOpenHtml()}</div></section><section class="section"><div class="filters">${filterHtml()}</div><div class="catalog-meta"><span id="count"></span></div><div id="catalogContent"></div></section></main>${footer()}`;
   ['q','ownerQ','players','difficulty','genre'].forEach(id=>{const el=document.getElementById(id);if(el)el.oninput=paint});
+  if(pilot){
+    const fields={q:'게임명 검색',ownerQ:'소유주 검색',players:'인원',difficulty:'난이도',genre:'장르'};
+    Object.entries(fields).forEach(([id,label])=>document.getElementById(id)?.setAttribute('aria-label',label));
+    document.getElementById('deductionFilterReset').onclick=()=>{
+      Object.keys(fields).forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+      paint();
+    };
+  }
   paint();
   wireMurderNotice();
   wireRecommendOpen();
