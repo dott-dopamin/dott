@@ -77,4 +77,60 @@ body[data-catalog-layout="pilot"] .deduction-pilot{min-width:0}
   .boardgame-page.deduction-pilot .deduction-list-head{gap:6px}
 }
 </style>
-<link rel="stylesheet" href="catalog-mobile.css?v=20261205-catalog-mobile-sync-v1"></head><body data-kind="boardgame" data-catalog-layout="pilot"><div class="shell" id="app"></div><script src="bootstrap.js?v=20261205-baekseok-theme-v2" data-entry="catalog.js?entry=20261205-boardgame-wide-mobile-v1"></script></body></html>
+<link rel="stylesheet" href="catalog-mobile.css?v=20261205-catalog-mobile-sync-v1">
+<style id="boardgame-admin-palette-v1">
+/* DOTT boardgame theme v1 · 2026-12-05. Boardgame only; existing geometry, game badges and difficulty colors retained. */
+html:has(body[data-kind="boardgame"]){background:#f2f5fa}
+body[data-kind="boardgame"]{
+  --bg:#f2f5fa;--paper:#ffffff;--paper2:#f8fafd;--ink:#21334b;--muted:#6e7e92;
+  --line:#dce4ef;--accent:#4168b1;--accent-soft:#e8f0fc;--shadow:0 8px 28px rgba(38,63,96,.055);
+}
+body[data-kind="boardgame"] .shell{background:#fff}
+body[data-kind="boardgame"] .topbar{background:#1d314d;border-bottom-color:#1d314d;color:#fff}
+body[data-kind="boardgame"] .topbar .brand,body[data-kind="boardgame"] .topbar .brand strong{color:#fff}
+body[data-kind="boardgame"] .topbar .brand small{color:#bbcadc}
+body[data-kind="boardgame"] .topbar .brand-mark{background:#5578b5;color:#fff}
+body[data-kind="boardgame"] .topbar .nav a{color:#e5ecfb}
+body[data-kind="boardgame"] .topbar .nav a:hover,body[data-kind="boardgame"] .topbar .nav a.active{background:#e8f0fc;color:#315b98}
+body[data-kind="boardgame"] .topbar .admin-link{background:#2b425e;border-color:#456080;color:#e5ecfb}
+body[data-kind="boardgame"] .topbar .admin-link:hover{background:#385574}
+body[data-kind="boardgame"] .deduction-pilot>.hero>.eyebrow{background:#e5eaf0;color:#43566d}
+body[data-kind="boardgame"] .deduction-pilot>.hero>h1{color:#21334b!important}
+body[data-kind="boardgame"] .deduction-pilot .deduction-list{background:#fff;border-color:var(--line)}
+body[data-kind="boardgame"] .deduction-pilot .deduction-list-head{background:#f0f4fa;border-bottom-color:#dce4ef}
+body[data-kind="boardgame"] .deduction-pilot .deduction-filter-heading{background:#4e6b8b;color:#fff}
+body[data-kind="boardgame"] .deduction-pilot #catalogContent>.empty{background:#fff}
+body[data-kind="boardgame"] .catalog-table-wrap{background:#fff;border-color:var(--line)}
+body[data-kind="boardgame"] .catalog-table th{background:#f1f5fa;color:#536a86;border-bottom-color:var(--line)}
+body[data-kind="boardgame"] .catalog-table td{border-bottom-color:var(--line)}
+body[data-kind="boardgame"] .catalog-name{color:#21334b}
+body[data-kind="boardgame"] .field{background:#fff;border-color:#d4deeb;color:#38516f}
+body[data-kind="boardgame"] .field:focus{border-color:#5a80ba;box-shadow:0 0 0 3px rgba(74,112,177,.13)}
+body[data-kind="boardgame"] .btn{background:#fff;border-color:#d4deeb;color:#38516f}
+body[data-kind="boardgame"] .btn:hover:not(:disabled){background:#eff4fb;border-color:#9db5d6;color:#254979}
+body[data-kind="boardgame"] .btn.primary{background:#4168b1;border-color:#4168b1;color:#fff}
+body[data-kind="boardgame"] .btn.primary:hover:not(:disabled){background:#345995;border-color:#345995;color:#fff}
+body[data-kind="boardgame"] .deduction-pilot .filters .deduction-mobile-toggle{background:#fff;color:#38516f}
+body[data-kind="boardgame"] .deduction-pilot .deduction-toggle-count{color:#4168b1}
+body[data-kind="boardgame"] .recommend-open-btn{background:#4168b1;color:#fff;box-shadow:0 4px 12px rgba(65,104,177,.16)}
+body[data-kind="boardgame"] .recommend-open-btn:hover{background:#345995}
+body[data-kind="boardgame"] .recommend-backdrop{background:rgba(29,49,77,.42)}
+body[data-kind="boardgame"] .recommend-modal{background:#fff;color:#21334b}
+body[data-kind="boardgame"] .recommend-close{color:#38516f}
+body[data-kind="boardgame"] .recommend-result-card{background:#f8fafd;border-color:#dce4ef}
+body[data-kind="boardgame"] .recommend-result-name{color:#21334b}
+body[data-kind="boardgame"] .recommend-actions .btn.recommend-primary{background:#4168b1;color:#fff}
+body[data-kind="boardgame"] .recommend-actions .btn.recommend-primary:hover{background:#345995;color:#fff}
+body[data-kind="boardgame"] .recommend-actions .btn.recommend-secondary{background:#edf1f5;color:#38516f}
+body[data-kind="boardgame"] .recommend-actions .btn.recommend-secondary:hover{background:#e8f0fc;color:#254979}
+body[data-kind="boardgame"] .footer{background:#fff;border-top-color:var(--line);color:#6e7e92}
+/* The expansion, ownership/location, rental/loss, owner-count and difficulty indicators are deliberately unchanged. */
+@media(min-width:901px) and (max-width:1199px){
+  body[data-kind="boardgame"] .deduction-pilot .deduction-filter-card{background:#fff}
+}
+@media(max-width:700px){
+  body[data-kind="boardgame"] .topbar .nav{grid-template-columns:minmax(0,4.5fr) minmax(0,4.2fr) minmax(0,4.2fr) minmax(0,6.2fr) minmax(0,4.2fr)!important}
+  body[data-kind="boardgame"] .topbar .nav a{font-size:clamp(11px,3.2vw,13px)!important;letter-spacing:-.2px!important}
+}
+</style>
+</head><body data-kind="boardgame" data-catalog-layout="pilot"><div class="shell" id="app"></div><script src="bootstrap.js?v=20261205-baekseok-theme-v2" data-entry="catalog.js?entry=20261205-boardgame-wide-mobile-v1"></script></body></html>
