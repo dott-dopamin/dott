@@ -42,7 +42,7 @@
     try{
       await loadScript('config.js',{timeout:6000,retries:2});
       await loadScript('store.js',{timeout:6000,retries:2});
-      await loadScript('common.js?nav=20261205-baekseok-iframe-v1',{timeout:6000,retries:2});
+      await loadScript('common.js?nav=20261205-baekseok-theme-v2',{timeout:6000,retries:2});
       if(!entry)throw new Error('실행 파일이 지정되지 않았습니다.');
       await loadScript(entry,{timeout:8000,retries:2});
     }catch(e){
