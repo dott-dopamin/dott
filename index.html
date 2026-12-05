@@ -174,4 +174,60 @@ body.calendar-page .topbar .calendar-nav-short{display:none}
     letter-spacing:-.2px!important;
   }
 }
+
+/* DOTT calendar v11 · 2026-12-05 · mobile agenda matches desktop, divider before summary, compact weekdays. */
+@media(max-width:900px){
+  body.calendar-page .hero.hero-with-overview{
+    border-bottom:0;
+    padding-bottom:0;
+  }
+  body.calendar-page .hero-sidebar .today-box.today-agenda{
+    padding:0 0 6px;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+  }
+  body.calendar-page .hero-sidebar .today-agenda .today-head{
+    background:#4e6b8b;
+    border-bottom:0;
+    border-radius:4px;
+    padding:9px 10px;
+    gap:5px 8px;
+  }
+  body.calendar-page .hero-sidebar .today-agenda .today-head::before{
+    background:#fff;
+  }
+  body.calendar-page .hero-sidebar .today-agenda .today-head strong{
+    color:#fff;
+    font-weight:700;
+  }
+  body.calendar-page .hero-sidebar .today-agenda .today-head small{
+    color:#fff;
+  }
+  body.calendar-page .hero-sidebar .today-agenda .count-badge{
+    color:#fff;
+    font-weight:400;
+    background:rgba(255,255,255,.16);
+    border-color:rgba(255,255,255,.36);
+  }
+  body.calendar-page .hero-sidebar .today-agenda .today-agenda-item{
+    padding:12px 0;
+  }
+  /* Full-width separator after the borderless agenda and before the existing summary card. */
+  body.calendar-page .hero-sidebar .today-box.today-agenda::after{
+    content:"";
+    display:block;
+    height:1px;
+    background:var(--line);
+    margin-top:2px;
+  }
+  body.calendar-page .hero.hero-with-overview + .calendar-card{
+    margin-top:12px;
+  }
+  body.calendar-page .calendar-grid>.dow{
+    padding:4px 2px;
+    line-height:1.2;
+  }
+}
 </style></head><body class="calendar-page"><div class="shell" id="app"></div><script src="bootstrap.js?v=20261205-baekseok-iframe-v1" data-entry="calendar.js?entry=20261205-mobile-nav-v10"></script></body></html>
