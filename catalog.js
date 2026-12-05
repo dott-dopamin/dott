@@ -31,8 +31,8 @@ function deductionPilotHtml(title,desc){
           <div class="deduction-filter-actions"><button class="btn" type="button" id="deductionFilterReset">필터 초기화</button></div>
         </section>
       </aside>
-      <section class="deduction-list" aria-labelledby="deduction-list-title">
-        <div class="deduction-list-head"><h2 id="deduction-list-title">추리게임 목록</h2><div class="catalog-meta"><span>전체 <b>${items.length}개</b></span><span id="count" aria-live="polite"></span></div></div>
+      <section class="card deduction-list" aria-label="추리게임 목록">
+        <div class="card-head deduction-list-head"><div class="catalog-meta"><span class="deduction-total">전체 <b>${items.length}개</b></span><span id="count" aria-live="polite"></span></div></div>
         <div id="catalogContent"></div>
       </section>
     </div>
