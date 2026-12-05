@@ -1,4 +1,9 @@
 const app=document.getElementById('app');
+/* Calendar-only mobile navigation: retain the full desktop label. */
+function calendarNav(){
+  return nav('calendar').replace('>백석공방 예약</a>','><span class="calendar-nav-full">백석공방 예약</span><span class="calendar-nav-short">백석공방</span></a>');
+}
+
 // Calendar-only palette v8: cooler violet for the other category; shared config is unchanged.
 const calendarCategoryColor=c=>c.value==='other'?'#8054D6':c.color;
 let cursor=new Date();cursor.setDate(1);
@@ -13,7 +18,7 @@ function monthEvents(){
 function render(){
   schedules=schedules.filter(x=>!x.wait_replaced);
   const me=monthEvents(),today=todayYmd(),te=schedules.filter(x=>x.event_date===today).sort((a,b)=>String(a.event_time||'99:99').localeCompare(String(b.event_time||'99:99'))),hero={...DEFAULT_HERO,...(siteSettings||{})};
-  app.innerHTML=`${nav('calendar')}<main class="page"><section class="hero hero-with-overview"><div class="hero-heading"><span class="eyebrow">${heroPublicHtml(hero.hero_badge)}</span><h1>${heroPublicHtml(hero.hero_title)}</h1><div class="hero-subtitle${hero.hero_subtitle?'':' is-empty'}">${noticePublicHtml(hero.hero_subtitle||'')}</div></div><div class="hero-intro-row"><div class="hero-copy"><p>${heroPublicHtml(hero.hero_description)}</p></div><aside class="hero-sidebar calendar-overview" aria-label="오늘 일정 및 일정 현황"><div class="today-box today-agenda"><div class="today-head"><strong>오늘 일정</strong><small>${fmtDate(today)}</small><span class="count-badge">${te.length}건</span></div><div class="mini-events">${te.length?te.map(todayEventHtml).join(''):'<div class="today-agenda-empty">오늘 등록된 일정이 없습니다.</div>'}</div></div><div class="mobile-calendar-summary" aria-label="카테고리 색상 및 일정 현황"><div class="mobile-summary-categories">${CFG.categories.map(c=>`<span class="mobile-summary-category"><i class="dot" style="background:${calendarCategoryColor(c)}"></i>${esc(c.label)}</span>`).join('')}</div><div class="mobile-summary-counts"><span>이번 달 <b>${me.length}건</b></span><span>오늘 <b>${te.length}건</b></span></div></div></aside></div></section>
+  app.innerHTML=`${calendarNav()}<main class="page"><section class="hero hero-with-overview"><div class="hero-heading"><span class="eyebrow">${heroPublicHtml(hero.hero_badge)}</span><h1>${heroPublicHtml(hero.hero_title)}</h1><div class="hero-subtitle${hero.hero_subtitle?'':' is-empty'}">${noticePublicHtml(hero.hero_subtitle||'')}</div></div><div class="hero-intro-row"><div class="hero-copy"><p>${heroPublicHtml(hero.hero_description)}</p></div><aside class="hero-sidebar calendar-overview" aria-label="오늘 일정 및 일정 현황"><div class="today-box today-agenda"><div class="today-head"><strong>오늘 일정</strong><small>${fmtDate(today)}</small><span class="count-badge">${te.length}건</span></div><div class="mini-events">${te.length?te.map(todayEventHtml).join(''):'<div class="today-agenda-empty">오늘 등록된 일정이 없습니다.</div>'}</div></div><div class="mobile-calendar-summary" aria-label="카테고리 색상 및 일정 현황"><div class="mobile-summary-categories">${CFG.categories.map(c=>`<span class="mobile-summary-category"><i class="dot" style="background:${calendarCategoryColor(c)}"></i>${esc(c.label)}</span>`).join('')}</div><div class="mobile-summary-counts"><span>이번 달 <b>${me.length}건</b></span><span>오늘 <b>${te.length}건</b></span></div></div></aside></div></section>
 <section class="section card calendar-card"><div class="card-head calendar-head-with-meta"><h2>${cursor.getFullYear()}년 ${cursor.getMonth()+1}월</h2><div class="calendar-heading-meta" aria-label="일정 건수 및 카테고리 색상"><span class="calendar-inline-count">📅 이번 달 <b>${me.length}건</b></span><span class="calendar-inline-count">🟢 오늘 <b>${te.length}건</b></span><span class="calendar-inline-divider" aria-hidden="true"></span><span class="calendar-inline-category-title" aria-hidden="true">🎨</span><div class="calendar-inline-categories">${CFG.categories.map(c=>`<span class="calendar-inline-category"><i class="dot" style="background:${calendarCategoryColor(c)}"></i>${esc(c.label)}</span>`).join('')}</div></div><div class="toolbar"><button class="btn" id="prev">‹</button><button class="btn" id="today">오늘</button><button class="btn" id="next">›</button></div></div><div class="calendar-scroll"><div class="calendar-grid">${calendarHtml(me)}</div></div></section>
 <section class="section card calendar-notices"><div class="card-head"><h2>공지사항</h2><span class="calendar-notice-count">${notices.length}건</span></div><div class="notice-list">${noticeHtml()}</div></section></main>${footer()}`;
   document.getElementById('prev').onclick=()=>{cursor.setMonth(cursor.getMonth()-1);render()};
@@ -412,7 +417,7 @@ async function loadPublicData(initial=true){
   if(initial&&cached){
     schedules=cached.schedules||[];scheduleWaits=cached.scheduleWaits||[];notices=cached.notices||[];siteSettings=cached.siteSettings||null;render();
   }else if(initial){
-    app.innerHTML=`${nav('calendar')}<div class="loading">일정을 불러오는 중...</div>`;
+    app.innerHTML=`${calendarNav()}<div class="loading">일정을 불러오는 중...</div>`;
   }
   const results=await Promise.allSettled([DOTT_DB.schedules(),DOTT_DB.notices(),DOTT_DB.settings(),DOTT_DB.scheduleWaits()]);
   const failed=[];
@@ -428,7 +433,7 @@ async function loadPublicData(initial=true){
     return;
   }
   const message=results[0].reason?.message||'네트워크 연결을 확인해 주세요.';
-  app.innerHTML=`${nav('calendar')}<main class="page"><div class="info-box public-fatal">일정을 불러오지 못했습니다.<br>잠시 후 다시 시도해 주세요.<br><small>${esc(message)}</small><br><button class="btn primary" id="fatalRetry" type="button">다시 시도</button></div></main>${footer()}`;
+  app.innerHTML=`${calendarNav()}<main class="page"><div class="info-box public-fatal">일정을 불러오지 못했습니다.<br>잠시 후 다시 시도해 주세요.<br><small>${esc(message)}</small><br><button class="btn primary" id="fatalRetry" type="button">다시 시도</button></div></main>${footer()}`;
   document.getElementById('fatalRetry').onclick=()=>loadPublicData(false);
 }
 loadPublicData(true);
