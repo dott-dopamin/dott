@@ -32,7 +32,7 @@ body.calendar-page .btn.danger{color:#b44242}
 body.calendar-page .btn.ghost{background:transparent}
 body.calendar-page .dow:not(.friday-priority){background:#f1f5fa}
 body.calendar-page .calendar-grid>.day:not(.friday-priority):not(.empty-day){background:#fff}
-body.calendar-page .calendar-grid>.day.empty-day:not(:nth-child(7n+6)){background:#f1f5fa}
+body.calendar-page .calendar-grid>.day.empty-day:not(:nth-child(7n+6)){background:#f8fafd}
  /* Keep the original opaque backing under the existing translucent category event cards. */
 body.calendar-page .calendar-grid>.day{--calendar-event-base:#fffefa}
 body.calendar-page .calendar-inline-count,
@@ -147,8 +147,9 @@ body.calendar-page .calendar-grid>.dow.friday-priority{
 body.calendar-page .calendar-grid>.day.friday-priority{
   background:#f8fafd;
 }
+/* DOTT calendar palette v9 · blank dates match Friday priority cells. */
 body.calendar-page .calendar-grid>.day.empty-day:nth-child(7n+6){
-  background:#f4f7fb;
+  background:#f8fafd;
 }
 /* Weekday headers must have individual column boundaries aligned with the date cells. */
 body.calendar-page .calendar-grid>.dow{
@@ -159,4 +160,4 @@ body.calendar-page .calendar-grid>.dow:nth-child(7){
   border-right:0;
 }
 /* Retain existing event/category backing, badge colors, Friday text color and responsive geometry. */
-</style></head><body class="calendar-page"><div class="shell" id="app"></div><script src="bootstrap.js?v=20261205-baekseok-iframe-v1" data-entry="calendar.js?entry=20261205-amber-violet-v8"></script></body></html>
+</style></head><body class="calendar-page"><div class="shell" id="app"></div><script src="bootstrap.js?v=20261205-baekseok-iframe-v1" data-entry="calendar.js?entry=20261205-violet-empty-v9"></script></body></html>
