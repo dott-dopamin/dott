@@ -93,4 +93,38 @@ body.calendar-page .notice-badge.pin{
   background:#dce8fa;color:#345995;
 }
 /* Keep category event backing, ordinary notice badges and all status badges unchanged. */
+
+/* DOTT calendar palette v3 · 2026-12-05 · address, today agenda and notice badges only. */
+body.calendar-page .hero .eyebrow{
+  background:#e5eaf0;color:#43566d;
+}
+body.calendar-page .hero-sidebar .today-agenda .today-head::before{
+  background:#59779a;
+}
+body.calendar-page .hero-sidebar .today-agenda .count-badge{
+  background:#e3ebf5;color:#405d80;border-color:#cbd8e7;
+}
+@media(min-width:1200px){
+  body.calendar-page .calendar-main-sidebar .today-agenda .today-head{
+    background:#4e6b8b;
+  }
+  body.calendar-page .calendar-main-sidebar .today-agenda .today-head::before{
+    background:#fff;
+  }
+  body.calendar-page .calendar-main-sidebar .today-agenda .count-badge{
+    background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.36);
+  }
+}
+@media(max-width:900px){
+  body.calendar-page .hero-sidebar .today-box.today-agenda{
+    background:#edf2f8;border-color:#cbd8e7;
+  }
+}
+body.calendar-page .notice-badge:not(.pin){
+  background:#edf1f5;color:#536479;
+}
+body.calendar-page .notice-badge.pin{
+  background:#dce6f3;color:#344f70;
+}
+/* All calendar category/state colors and existing responsive geometry remain unchanged. */
 </style></head><body class="calendar-page"><div class="shell" id="app"></div><script src="bootstrap.js?v=20261205-baekseok-iframe-v1" data-entry="calendar.js?entry=20261203-mobile-reorder-v2"></script></body></html>
