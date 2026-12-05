@@ -70,4 +70,68 @@ body[data-catalog-layout="pilot"] .deduction-pilot{min-width:0}
   .deduction-pilot .deduction-list-head{min-height:40px}
 }
 </style>
-<link rel="stylesheet" href="catalog-mobile.css?v=20261205-catalog-mobile-sync-v1"></head><body data-kind="deduction" data-catalog-layout="pilot"><div class="shell" id="app"></div><script src="bootstrap.js?v=20261205-baekseok-theme-v2" data-entry="catalog.js?entry=20261205-deduction-mobile-v4"></script></body></html>
+<link rel="stylesheet" href="catalog-mobile.css?v=20261205-catalog-mobile-sync-v1">
+<style id="deduction-admin-palette-v1">
+/* DOTT deduction theme v1 · 2026-12-05 · match final boardgame v7; preserve existing badges, content and layout. */
+html:has(body[data-kind="deduction"]){background:#f2f5fa}
+body[data-kind="deduction"]{
+  --bg:#f2f5fa;--paper:#ffffff;--paper2:#f8fafd;--ink:#21334b;--muted:#6e7e92;
+  --line:#dce4ef;--accent:#4168b1;--accent-soft:#e8f0fc;--shadow:0 8px 28px rgba(38,63,96,.055);
+}
+body[data-kind="deduction"] .shell{background:#fff}
+body[data-kind="deduction"] .topbar{background:#1d314d;border-bottom-color:#1d314d;color:#fff}
+body[data-kind="deduction"] .topbar .brand,body[data-kind="deduction"] .topbar .brand strong{color:#fff}
+body[data-kind="deduction"] .topbar .brand small{color:#bbcadc}
+body[data-kind="deduction"] .topbar .brand-mark{background:#5578b5;color:#fff}
+body[data-kind="deduction"] .topbar .nav a{color:#e5ecfb}
+body[data-kind="deduction"] .topbar .nav a:hover,body[data-kind="deduction"] .topbar .nav a.active{background:#e8f0fc;color:#315b98}
+body[data-kind="deduction"] .topbar .admin-link{background:#2b425e;border-color:#456080;color:#e5ecfb}
+body[data-kind="deduction"] .topbar .admin-link:hover{background:#385574}
+body[data-kind="deduction"] .deduction-pilot>.hero>.eyebrow{background:#e5eaf0;color:#43566d}
+body[data-kind="deduction"] .deduction-pilot>.hero>h1{color:#21334b!important}
+body[data-kind="deduction"] .deduction-pilot .deduction-list{background:#fff;border-color:var(--line)}
+body[data-kind="deduction"] .deduction-pilot .deduction-list-head{background:#f8fafd;border-bottom-color:#bfcddd}
+body[data-kind="deduction"] .deduction-pilot .deduction-filter-heading{background:#4e6b8b;color:#fff}
+body[data-kind="deduction"] .deduction-pilot #catalogContent>.empty{background:#fff}
+body[data-kind="deduction"] .catalog-table-wrap{background:#fff;border-color:var(--line)}
+body[data-kind="deduction"] .catalog-table th{background:#f1f5fa!important;color:#536a86;border-bottom-color:#cbd6e3;text-align:center!important;vertical-align:middle!important}
+@media(min-width:701px){
+  body[data-kind="deduction"] .catalog-page .catalog-kind-table thead th{
+    text-align:center!important;
+    vertical-align:middle!important;
+    padding:13px 14px 11px!important;
+  }
+}
+@media(max-width:700px){
+  body[data-kind="deduction"] .catalog-page .catalog-kind-table thead th{
+    text-align:center!important;
+    vertical-align:middle!important;
+    padding:8px 2px 6px!important;
+  }
+}
+body[data-kind="deduction"] .catalog-table td{border-bottom-color:var(--line)}
+@media(hover:hover) and (pointer:fine){
+  body[data-kind="deduction"] .catalog-table tbody tr:hover{background:#f1f5fa!important}
+}
+body[data-kind="deduction"] .catalog-name{color:#21334b}
+body[data-kind="deduction"] .field{background:#fff;border-color:#d4deeb;color:#38516f}
+body[data-kind="deduction"] .field:focus{border-color:#5a80ba;box-shadow:0 0 0 3px rgba(74,112,177,.13)}
+body[data-kind="deduction"] .btn{background:#fff;border-color:#d4deeb;color:#38516f}
+body[data-kind="deduction"] #deductionFilterReset{background:#f1f5fa}
+body[data-kind="deduction"] #deductionFilterReset:hover:not(:disabled){background:#f1f5fa}
+body[data-kind="deduction"] .btn:hover:not(:disabled){background:#eff4fb;border-color:#9db5d6;color:#254979}
+body[data-kind="deduction"] .btn.primary{background:#4168b1;border-color:#4168b1;color:#fff}
+body[data-kind="deduction"] .btn.primary:hover:not(:disabled){background:#345995;border-color:#345995;color:#fff}
+body[data-kind="deduction"] .deduction-pilot .filters .deduction-mobile-toggle{background:#fff;color:#38516f}
+body[data-kind="deduction"] .deduction-pilot .deduction-toggle-count{color:#4168b1}
+body[data-kind="deduction"] .footer{background:#fff;border-top-color:var(--line);color:#6e7e92}
+@media(min-width:901px) and (max-width:1199px){
+  body[data-kind="deduction"] .deduction-pilot .deduction-filter-card{background:#fff}
+}
+@media(max-width:700px){
+  body[data-kind="deduction"] .topbar .nav{grid-template-columns:minmax(0,4.5fr) minmax(0,4.2fr) minmax(0,4.2fr) minmax(0,6.2fr) minmax(0,4.2fr)!important}
+  body[data-kind="deduction"] .topbar .nav a{font-size:clamp(11px,3.2vw,13px)!important;letter-spacing:-.2px!important}
+}
+
+</style>
+</head><body data-kind="deduction" data-catalog-layout="pilot"><div class="shell" id="app"></div><script src="bootstrap.js?v=20261205-baekseok-theme-v2" data-entry="catalog.js?entry=20261205-deduction-mobile-v4"></script></body></html>
