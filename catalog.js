@@ -11,8 +11,8 @@ const ONLINE_MURDER_MARKER='__DOTT_ONLINE_MURDER__';
 let items=[];
 let settings=null;
 
-function filterHtml(){
-  const base=`<input class="field search-field" id="q" placeholder="게임명 검색"><input class="field owner-search-field" id="ownerQ" placeholder="소유주 검색"><select class="field" id="players"><option value="">인원 전체</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>`;
+function filterHtml(mobilePilot=false){
+  const base=`<input class="field search-field" id="q" placeholder="게임명 검색">${mobilePilot?'<button type="button" class="btn deduction-mobile-toggle" id="deductionMobileToggle" aria-expanded="false" aria-controls="ownerQ players difficulty genre deductionFilterReset"><span>상세 검색 및 필터</span><span class="deduction-toggle-count" hidden></span><span class="deduction-toggle-chevron" aria-hidden="true"></span></button>':''}<input class="field owner-search-field" id="ownerQ" placeholder="소유주 검색"><select class="field" id="players"><option value="">인원 전체</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>`;
   if(kind==='murder')return base+`<select class="field" id="difficulty"><option value="">난이도 전체</option>${['입문','쉬움','중간','어려움','매우어려움'].map(v=>`<option value="${v}">${v}</option>`).join('')}</select>`;
   const diff=`<select class="field" id="difficulty"><option value="">난이도 전체</option>${[1,2,3,4,5].map(v=>`<option value="${v}">${v}점대</option>`).join('')}</select>`;
   const genres=kind==='boardgame'?BOARDGAME_GENRES:[...new Set(items.map(x=>x.genre).filter(Boolean))];
@@ -27,7 +27,7 @@ function deductionPilotHtml(title,desc){
     <div class="deduction-columns">
       <aside class="deduction-filter-sidebar" aria-label="게임 검색 및 필터">
         <section class="card deduction-filter-card"><h2 class="deduction-filter-heading">게임 검색 및 필터</h2>
-          <div class="filters">${filterHtml()}</div>
+          <div class="filters">${filterHtml(true)}</div>
           <div class="deduction-filter-actions"><button class="btn" type="button" id="deductionFilterReset">필터 초기화</button></div>
         </section>
       </aside>
@@ -49,10 +49,25 @@ function render(){
   if(pilot){
     const fields={q:'게임명 검색',ownerQ:'소유주 검색',players:'인원',difficulty:'난이도',genre:'장르'};
     Object.entries(fields).forEach(([id,label])=>document.getElementById(id)?.setAttribute('aria-label',label));
+    const toggle=document.getElementById('deductionMobileToggle');
+    const card=toggle.closest('.deduction-filter-card');
+    const syncActiveFilters=()=>{
+      const n=['ownerQ','players','difficulty','genre'].filter(id=>document.getElementById(id)?.value.trim()).length;
+      const badge=toggle.querySelector('.deduction-toggle-count');
+      badge.hidden=!n;
+      badge.textContent=n?`적용 ${n}개`:'';
+    };
+    toggle.onclick=()=>{
+      const open=card.classList.toggle('filters-expanded');
+      toggle.setAttribute('aria-expanded',String(open));
+    };
+    Object.keys(fields).forEach(id=>document.getElementById(id)?.addEventListener('input',syncActiveFilters));
     document.getElementById('deductionFilterReset').onclick=()=>{
       Object.keys(fields).forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+      syncActiveFilters();
       paint();
     };
+    syncActiveFilters();
   }
   paint();
   wireMurderNotice();

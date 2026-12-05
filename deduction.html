@@ -48,4 +48,24 @@ body[data-catalog-layout="pilot"] .deduction-pilot{min-width:0}
   .deduction-pilot .deduction-list-head .deduction-total{font-size:13px}
   .deduction-pilot .deduction-list-head .catalog-meta{font-size:11px}
 }
-</style></head><body data-kind="deduction" data-catalog-layout="pilot"><div class="shell" id="app"></div><script src="bootstrap.js?v=20261205-baekseok-iframe-v1" data-entry="catalog.js?entry=20261205-deduction-wide-v3"></script></body></html>
+
+/* Mobile deduction pilot: keep the approved desktop sidebar untouched. */
+.deduction-pilot .filters .deduction-mobile-toggle{display:none}
+@media(max-width:900px){
+  .deduction-pilot .deduction-filter-card{border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+  .deduction-pilot .deduction-filter-heading{display:flex;align-items:center;gap:8px;min-height:38px;padding:9px 10px;border-radius:4px;background:#40825f;color:#fff;font-size:14px;font-weight:700;line-height:1.35}
+  .deduction-pilot .deduction-filter-heading::before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#fff}
+  .deduction-pilot .deduction-filter-card .filters{padding:9px 0 0;gap:7px!important}
+  .deduction-pilot .deduction-filter-card .filters .field{min-height:40px!important;font-size:13px!important}
+  .deduction-pilot .filters .deduction-mobile-toggle{display:flex;grid-column:1/-1;align-items:center;justify-content:flex-start;gap:7px;min-height:38px;padding:8px 11px;font-size:12px;font-weight:700;text-align:left;background:#fffefa}
+  .deduction-pilot .deduction-toggle-count{font-size:11px;color:#40825f;font-weight:700}
+  .deduction-pilot .deduction-toggle-count[hidden]{display:none}
+  .deduction-pilot .deduction-toggle-chevron{width:7px;height:7px;margin-left:auto;margin-right:3px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+  .deduction-pilot .filters-expanded .deduction-toggle-chevron{transform:rotate(225deg)}
+  .deduction-pilot .deduction-filter-card:not(.filters-expanded) .filters>.field:not(#q),
+  .deduction-pilot .deduction-filter-card:not(.filters-expanded) .deduction-filter-actions{display:none!important}
+  .deduction-pilot .deduction-filter-actions{padding:8px 0 0}
+  .deduction-pilot .deduction-filter-actions .btn{min-height:38px}
+  .deduction-pilot .deduction-list-head{min-height:40px}
+}
+</style></head><body data-kind="deduction" data-catalog-layout="pilot"><div class="shell" id="app"></div><script src="bootstrap.js?v=20261205-baekseok-iframe-v1" data-entry="catalog.js?entry=20261205-deduction-mobile-v4"></script></body></html>
