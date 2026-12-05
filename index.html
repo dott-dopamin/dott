@@ -3,7 +3,7 @@
    Remove this style block to revert. Shared styles, geometry, JS and badge/category/status colors remain unchanged. */
 html:has(body.calendar-page){background:#f2f5fa}
 body.calendar-page{
-  --bg:#f2f5fa;--paper:#f4f7fb;--paper2:#f8fafd;
+  --bg:#f2f5fa;--paper:#ffffff;--paper2:#f8fafd;
   --ink:#21334b;--muted:#6e7e92;--line:#dce4ef;
   --accent:#4168b1;--shadow:0 8px 28px rgba(38,63,96,.055);
   --calendar-navy:#1d314d;--calendar-blue:#4168b1;
@@ -127,4 +127,6 @@ body.calendar-page .notice-badge.pin{
   background:#dce6f3;color:#344f70;
 }
 /* All calendar category/state colors and existing responsive geometry remain unchanged. */
+/* DOTT calendar palette v4 · 2026-12-05 · white content surface matching admin sidebar; outer background retained. */
+body.calendar-page .shell{background:var(--paper)}
 </style></head><body class="calendar-page"><div class="shell" id="app"></div><script src="bootstrap.js?v=20261205-baekseok-iframe-v1" data-entry="calendar.js?entry=20261203-mobile-reorder-v2"></script></body></html>
