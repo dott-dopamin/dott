@@ -103,6 +103,21 @@ body[data-kind="boardgame"] .deduction-pilot .deduction-filter-heading{backgroun
 body[data-kind="boardgame"] .deduction-pilot #catalogContent>.empty{background:#fff}
 body[data-kind="boardgame"] .catalog-table-wrap{background:#fff;border-color:var(--line)}
 body[data-kind="boardgame"] .catalog-table th{background:#f1f5fa!important;color:#536a86;border-bottom-color:#cbd6e3;text-align:center!important;vertical-align:middle!important}
+/* DOTT boardgame theme v7 · optically center column labels; preserve total header padding and table geometry. */
+@media(min-width:701px){
+  body[data-kind="boardgame"] .catalog-page .catalog-kind-table thead th{
+    text-align:center!important;
+    vertical-align:middle!important;
+    padding:13px 14px 11px!important;
+  }
+}
+@media(max-width:700px){
+  body[data-kind="boardgame"] .catalog-page .catalog-kind-table thead th{
+    text-align:center!important;
+    vertical-align:middle!important;
+    padding:8px 2px 6px!important;
+  }
+}
 body[data-kind="boardgame"] .catalog-table td{border-bottom-color:var(--line)}
 /* DOTT boardgame theme v3 · replace legacy warm row hover with blue-gray. */
 @media(hover:hover) and (pointer:fine){
