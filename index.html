@@ -129,4 +129,30 @@ body.calendar-page .notice-badge.pin{
 /* All calendar category/state colors and existing responsive geometry remain unchanged. */
 /* DOTT calendar palette v4 · 2026-12-05 · white content surface matching admin sidebar; outer background retained. */
 body.calendar-page .shell{background:var(--paper)}
+
+/* DOTT calendar palette v5 · 2026-12-05 · guide/notice surfaces, lighter Friday, weekday column dividers. */
+body.calendar-page .card.calendar-guide,
+body.calendar-page .card.calendar-notices,
+body.calendar-page .card.calendar-guide .card-head,
+body.calendar-page .card.calendar-notices .card-head{
+  background:#f0f4fa;
+}
+body.calendar-page .calendar-grid>.dow.friday-priority{
+  background:#eaf0f7;
+}
+body.calendar-page .calendar-grid>.day.friday-priority{
+  background:#f8fafd;
+}
+body.calendar-page .calendar-grid>.day.empty-day:nth-child(7n+6){
+  background:#f4f7fb;
+}
+/* Weekday headers must have individual column boundaries aligned with the date cells. */
+body.calendar-page .calendar-grid>.dow{
+  border-right:1px solid #cbd6e3;
+  border-bottom:1px solid #cbd6e3;
+}
+body.calendar-page .calendar-grid>.dow:nth-child(7){
+  border-right:0;
+}
+/* Retain existing event/category backing, badge colors, Friday text color and responsive geometry. */
 </style></head><body class="calendar-page"><div class="shell" id="app"></div><script src="bootstrap.js?v=20261205-baekseok-iframe-v1" data-entry="calendar.js?entry=20261203-mobile-reorder-v2"></script></body></html>
