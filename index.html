@@ -225,9 +225,14 @@ body.calendar-page .topbar .calendar-nav-short{display:none}
   body.calendar-page .hero.hero-with-overview + .calendar-card{
     margin-top:12px;
   }
+  /* v12 · center weekday labels vertically and horizontally without enlarging the row. */
   body.calendar-page .calendar-grid>.dow{
+    display:flex;
+    align-items:center;
+    justify-content:center;
     padding:4px 2px;
     line-height:1.2;
+    text-align:center;
   }
 }
 </style></head><body class="calendar-page"><div class="shell" id="app"></div><script src="bootstrap.js?v=20261205-baekseok-iframe-v1" data-entry="calendar.js?entry=20261205-mobile-nav-v10"></script></body></html>
